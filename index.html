@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartera 2026: Inicio Enero, Crecimiento y Foco Bogotá</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    h1, h2, h3, p { margin: 0; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+    .container { max-width: 1560px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; text-transform: uppercase; }
+    .btn-grp { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn { padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; }
+    .btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-canal { padding: 6px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; border: 2px solid #cbd5e1; background: #fff; color: #334155; }
+    .btn-canal.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 1024px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-2 { grid-template-columns: 1fr; } }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 10px 12px; border-left: 4px solid #64748b; }
+    .kpi.blue { border-left-color: #2563eb; }
+    .kpi.green { border-left-color: #059669; }
+    .kpi.amber { border-left-color: #d97706; }
+    .kpi-lbl { font-size: 11px; color: #475569; font-weight: 600; }
+    .kpi-val { font-size: 16px; font-weight: 800; font-family: ui-monospace, Consolas, monospace; margin-top: 2px; }
+    .kpi-sub { font-size: 10.5px; color: #64748b; margin-top: 2px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+    .ctrl { padding: 6px 10px; font-size: 12px; font-weight: 600; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; }
+    .ctrl-sort { border: 2px solid #2563eb; background: #eff6ff; font-weight: 700; }
+    .chart-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 12px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .tbl-compact { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.3; }
+    .tbl-compact th, .tbl-compact td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+    .tbl-compact thead tr.grp-hdr th { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 4px 6px; border-bottom: 1px solid #cbd5e1; }
+    .tbl-compact thead tr.col-hdr th { background: #f1f5f9; color: #334155; font-weight: 700; cursor: pointer; user-select: none; border-bottom: 2px solid #94a3b8; }
+    .tbl-compact thead tr.col-hdr th:hover { background: #e2e8f0; }
+    .tbl-compact tbody tr:hover { background: #f8fafc; }
+    .grp-sep { border-right: 2px solid #cbd5e1 !important; }
+    .total-row { background: #dbeafe !important; font-weight: 800; border-top: 2px solid #2563eb; }
+    .bog-row { background: #fef3c7 !important; font-weight: 800; }
+    .mono { font-family: ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; } .text-center { text-align: center; } .text-right { text-align: right; }
+    .txt-green { color: #047857; } .txt-red { color: #b91c1c; } .txt-blue { color: #1d4ed8; } .txt-amber { color: #b45309; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+    .b-green { background: rgba(16,185,129,0.15); color: #047857; }
+    .b-amber { background: rgba(245,158,11,0.15); color: #b45309; }
+    .b-red { background: rgba(239,68,68,0.15); color: #b91c1c; }
+    .tip { position: fixed; z-index: 99; background: #0f172a; color: #fff; font-size: 11px; padding: 6px 10px; border-radius: 6px; pointer-events: none; box-shadow: 0 8px 16px rgba(0,0,0,0.2); max-width: 280px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card header">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill">Comité de Planeación y Cartera</span>
+        <div>
+          <h1 style="font-size:17px;font-weight:800;">Cartera 2026: Inicio Enero → Cierre 01-Dic (Individual y Empresarial)</h1>
+          <p style="font-size:11px;color:#64748b;">Reconstrucción de Cartera Inicial (&lt;2026), Efectividad Ventas 2026, Línea de Crecimiento y Foco Regional Bogotá</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span style="font-size:11px;font-weight:700;color:#475569;">Segmento:</span>
+        <div class="btn-grp">
+          <button onclick="setCanal('TOTAL')" id="cbtn-TOTAL" class="btn-canal active">🏢 Consolidado</button>
+          <button onclick="setCanal('INDIVIDUAL')" id="cbtn-INDIVIDUAL" class="btn-canal">👤 Individual</button>
+          <button onclick="setCanal('EMPRESARIAL')" id="cbtn-EMPRESARIAL" class="btn-canal">🏛️ Empresarial</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="btn-grp">
+      <button onclick="setTab('bogota')" id="tbtn-bogota" class="btn active">📍 1. Foco Regional BOGOTÁ</button>
+      <button onclick="setTab('nacional')" id="tbtn-nacional" class="btn">📈 2. Línea de Crecimiento Nacional (Ene → Dic)</button>
+      <button onclick="setTab('regionales')" id="tbtn-regionales" class="btn">🗺️ 3. Ranking de Regionales (20)</button>
+      <button onclick="setTab('comparativo')" id="tbtn-comparativo" class="btn">⚖️ 4. Individual vs. Empresarial</button>
+    </nav>
+
+    <!-- TAB 1: FOCO BOGOTÁ -->
+    <section id="tab-bogota" class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Foco Regional BOGOTÁ — Cómo Iniciamos en Enero, Ventas 2026 y Línea de Crecimiento (<span id="lbl-canal-1">CONSOLIDADO</span>)</h2>
+          <p style="font-size:11px;color:#64748b;">Cambia el segmento arriba (Consolidado / Individual / Empresarial) para ver el detalle de cada línea en Bogotá</p>
+        </div>
+      </div>
+      <div id="kpis-bogota" class="kpis"></div>
+      <div class="grid-2">
+        <div id="chart-bog-line" class="chart-box"></div>
+        <div id="chart-bog-wf" class="chart-box"></div>
+      </div>
+      <div class="grid-2">
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th style="background:#e2e8f0;" class="grp-sep">1. MES INICIO VIG.</th>
+                <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">2. VENTAS 2026 EN BOGOTÁ</th>
+                <th colspan="2" style="background:#d1fae5;color:#064e3b;">3. CUOTA ($)</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Mes 2026</th>
+                <th class="text-right">Ventas</th>
+                <th class="text-right">Activas</th>
+                <th class="text-right">Retiros</th>
+                <th class="text-center grp-sep">% Efect.</th>
+                <th class="text-right">Cuota Activa ($)</th>
+                <th class="text-right">Cuota Retirada ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-mes" class="mono"></tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th style="background:#fee2e2;color:#991b1b;" class="grp-sep">CAUSALES DE RETIRO EN BOGOTÁ (2026)</th>
+                <th colspan="2" style="background:#f1f5f9;">IMPACTO</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Causal / Motivo</th>
+                <th class="text-right">Contratos</th>
+                <th class="text-right">Cuota ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-cau" class="mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LÍNEA DE CRECIMIENTO NACIONAL -->
+    <section id="tab-nacional" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Evolución Nacional 2026: Cómo Iniciamos en Enero vs. Cómo Vamos al 01-Dic (<span id="lbl-canal-2">CONSOLIDADO</span>)</h2>
+          <p style="font-size:11px;color:#64748b;">Reconstrucción mes a mes: Saldo Inicial Enero + Ventas del mes − Retiros del mes</p>
+        </div>
+      </div>
+      <div id="kpis-nacional" class="kpis"></div>
+      <div class="grid-2">
+        <div id="chart-nac-line" class="chart-box"></div>
+        <div id="chart-nac-wf" class="chart-box"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl-compact">
+          <thead>
+            <tr class="grp-hdr">
+              <th style="background:#e2e8f0;" class="grp-sep">1. CORTE MENSUAL</th>
+              <th colspan="2" style="background:#d1fae5;color:#064e3b;" class="grp-sep">2. ALTAS / VENTAS DEL MES</th>
+              <th colspan="2" style="background:#fee2e2;color:#991b1b;" class="grp-sep">3. RETIROS DEL MES</th>
+              <th colspan="2" style="background:#dbeafe;color:#1e3a8a;">4. CARTERA ACTIVA AL CIERRE</th>
+            </tr>
+            <tr class="col-hdr">
+              <th class="text-left grp-sep">Mes</th>
+              <th class="text-right">Altas (#)</th>
+              <th class="text-right grp-sep">Cuota Altas ($)</th>
+              <th class="text-right">Retiros (#)</th>
+              <th class="text-right grp-sep">Cuota Retiros ($)</th>
+              <th class="text-right">Contratos Activos</th>
+              <th class="text-right">Valor Cuota Activa ($)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-nac-curve" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: RANKING REGIONALES -->
+    <section id="tab-regionales" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Ranking de Crecimiento y Efectividad por Regional (<span id="lbl-canal-3">CONSOLIDADO</span>)</h2>
+          <p style="font-size:11px;color:#64748b;">Bogotá aparece resaltada en amarillo para ubicarla frente al resto del país</p>
+        </div>
+        <div class="btn-grp">
+          <input id="reg-search" type="text" oninput="renderRegionales()" placeholder="Buscar regional..." class="ctrl" />
+          <select id="reg-sort" onchange="renderRegionales()" class="ctrl ctrl-sort">
+            <option value="crec_v_desc" selected>⬇️ Crecimiento Cuota ($): Mayor a Menor</option>
+            <option value="crec_v_asc">⬆️ Crecimiento Cuota ($): Menor a Mayor</option>
+            <option value="crec_pct_v_desc">⬇️ % Crecimiento Cuota: Mayor a Menor</option>
+            <option value="ef26_c_desc">⬇️ % Efectividad 2026: Mayor a Menor</option>
+            <option value="ef26_c_asc">⬆️ % Efectividad 2026: Menor a Mayor</option>
+            <option value="act_v_desc">⬇️ Cartera Actual ($): Mayor a Menor</option>
+            <option value="ini_v_desc">⬇️ Cartera Inicio Ene ($): Mayor a Menor</option>
+            <option value="az">🔤 Regional: A → Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="chart-reg-bars" class="chart-box"></div>
+      <div class="tbl-wrap">
+        <table class="tbl-compact">
+          <thead>
+            <tr class="grp-hdr">
+              <th style="background:#e2e8f0;" class="grp-sep">1. REGIONAL</th>
+              <th colspan="2" style="background:#f1f5f9;" class="grp-sep">2. INICIO ENERO (&lt;2026)</th>
+              <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">3. VENTAS Y EFECTIVIDAD 2026</th>
+              <th colspan="2" style="background:#d1fae5;color:#064e3b;" class="grp-sep">4. ACTUAL (01-DIC-2026)</th>
+              <th colspan="3" style="background:#fef3c7;color:#78350f;">5. CRECIMIENTO NETO 2026</th>
+            </tr>
+            <tr class="col-hdr">
+              <th onclick="toggleSort('reg-sort','az','za',renderRegionales)" class="text-left grp-sep">Regional ⇅</th>
+              <th onclick="toggleSort('reg-sort','ini_c_desc','ini_c_asc',renderRegionales)" class="text-right">Contr. Ini ⇅</th>
+              <th onclick="toggleSort('reg-sort','ini_v_desc','ini_v_asc',renderRegionales)" class="text-right grp-sep">Cuota Ini ($) ⇅</th>
+              <th onclick="toggleSort('reg-sort','v26_c_desc','v26_c_asc',renderRegionales)" class="text-right">Ventas 26 ⇅</th>
+              <th onclick="toggleSort('reg-sort','act26_c_desc','act26_c_asc',renderRegionales)" class="text-right">Activas 26 ⇅</th>
+              <th onclick="toggleSort('reg-sort','ret26_c_desc','ret26_c_asc',renderRegionales)" class="text-right">Retiros 26 ⇅</th>
+              <th onclick="toggleSort('reg-sort','ef26_c_desc','ef26_c_asc',renderRegionales)" class="text-center grp-sep">% Efect. ⇅</th>
+              <th onclick="toggleSort('reg-sort','act_c_desc','act_c_asc',renderRegionales)" class="text-right">Contr. Act ⇅</th>
+              <th onclick="toggleSort('reg-sort','act_v_desc','act_v_asc',renderRegionales)" class="text-right grp-sep">Cuota Act ($) ⇅</th>
+              <th onclick="toggleSort('reg-sort','crec_c_desc','crec_c_asc',renderRegionales)" class="text-right">Crec. (#) ⇅</th>
+              <th onclick="toggleSort('reg-sort','crec_v_desc','crec_v_asc',renderRegionales)" class="text-right">Crec. ($) ⇅</th>
+              <th onclick="toggleSort('reg-sort','crec_pct_v_desc','crec_pct_v_asc',renderRegionales)" class="text-center">% Crec. ⇅</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-regionales" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: COMPARATIVO INDIVIDUAL VS EMPRESARIAL -->
+    <section id="tab-comparativo" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Comparativo Directo: Individual vs. Empresarial (Nacional y Regional Bogotá)</h2>
+          <p style="font-size:11px;color:#64748b;">Diferencia estructural de retención, efectividad 2026 y crecimiento neto entre ambos canales</p>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl-compact">
+          <thead>
+            <tr class="grp-hdr">
+              <th style="background:#e2e8f0;" class="grp-sep">ÁMBITO Y CANAL</th>
+              <th colspan="2" style="background:#f1f5f9;" class="grp-sep">INICIO ENERO (&lt;2026)</th>
+              <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">VENTAS 2026 Y EFECTIVIDAD</th>
+              <th colspan="2" style="background:#d1fae5;color:#064e3b;" class="grp-sep">ACTUAL (01-DIC-2026)</th>
+              <th colspan="3" style="background:#fef3c7;color:#78350f;">CRECIMIENTO NETO</th>
+            </tr>
+            <tr class="col-hdr">
+              <th class="text-left grp-sep">Segmento</th>
+              <th class="text-right">Contr. Ini</th>
+              <th class="text-right grp-sep">Cuota Ini ($)</th>
+              <th class="text-right">Ventas 26</th>
+              <th class="text-right">Activas 26</th>
+              <th class="text-right">Retiros 26</th>
+              <th class="text-center grp-sep">% Efect.</th>
+              <th class="text-right">Contr. Act</th>
+              <th class="text-right grp-sep">Cuota Act ($)</th>
+              <th class="text-right">Crec. (#)</th>
+              <th class="text-right">Crec. ($)</th>
+              <th class="text-center">% Crec. ($)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-comparativo" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div id="tip" class="tip hidden"></div>
+
+  <script>
+    const DATA = {"TOTAL":{"nacional":{"ini_c":217315,"ini_v":6617134276,"v26_c":72597,"v26_v":2208692041,"act26_c":47569,"act26_v":1461893066,"ret26_c":25028,"ret26_v":746798975,"ret_pre_c":33986,"ret_pre_v":967307860,"act_c":230898,"act_v":7111719482,"crec_c":13583,"crec_v":494585206,"crec_pct_c":6.3,"crec_pct_v":7.5,"ef26_c":65.5,"ef26_v":66.2},"bogota":{"ini_c":2303,"ini_v":74176254,"v26_c":2071,"v26_v":58870135,"act26_c":1068,"act26_v":30366185,"ret26_c":1003,"ret26_v":28503950,"ret_pre_c":759,"ret_pre_v":23926511,"act_c":2612,"act_v":80615928,"crec_c":309,"crec_v":6439674,"crec_pct_c":13.4,"crec_pct_v":8.7,"ef26_c":51.6,"ef26_v":51.6},"regionales":[{"ini_c":2873,"ini_v":101123758,"v26_c":6012,"v26_v":212736942,"act26_c":3266,"act26_v":123636795,"ret26_c":2746,"ret26_v":89100147,"ret_pre_c":1269,"ret_pre_v":43333248,"act_c":4870,"act_v":181427305,"crec_c":1997,"crec_v":80303547,"crec_pct_c":69.5,"crec_pct_v":79.4,"ef26_c":54.3,"ef26_v":58.1,"name":"ATLANTICO"},{"ini_c":29874,"ini_v":874773764,"v26_c":6876,"v26_v":213630655,"act26_c":5037,"act26_v":160115305,"ret26_c":1839,"ret26_v":53515350,"ret_pre_c":4448,"ret_pre_v":91293375,"act_c":30463,"act_v":943595694,"crec_c":589,"crec_v":68821930,"crec_pct_c":2.0,"crec_pct_v":7.9,"ef26_c":73.3,"ef26_v":74.9,"name":"VALLE CENTRO"},{"ini_c":27841,"ini_v":827594861,"v26_c":6991,"v26_v":177212460,"act26_c":4986,"act26_v":126319280,"ret26_c":2005,"ret26_v":50893180,"ret_pre_c":2891,"ret_pre_v":71602050,"act_c":29936,"act_v":882312091,"crec_c":2095,"crec_v":54717230,"crec_pct_c":7.5,"crec_pct_v":6.6,"ef26_c":71.3,"ef26_v":71.3,"name":"QUINDIO"},{"ini_c":14885,"ini_v":526674425,"v26_c":6885,"v26_v":233658325,"act26_c":4761,"act26_v":163908459,"ret26_c":2124,"ret26_v":69749866,"ret_pre_c":3259,"ret_pre_v":109603650,"act_c":16387,"act_v":580979234,"crec_c":1502,"crec_v":54304809,"crec_pct_c":10.1,"crec_pct_v":10.3,"ef26_c":69.2,"ef26_v":70.1,"name":"VALLE SUR"},{"ini_c":12811,"ini_v":418780191,"v26_c":8115,"v26_v":287560188,"act26_c":4973,"act26_v":178287348,"ret26_c":3142,"ret26_v":109272840,"ret_pre_c":3813,"ret_pre_v":128203217,"act_c":13971,"act_v":468864322,"crec_c":1160,"crec_v":50084131,"crec_pct_c":9.1,"crec_pct_v":12.0,"ef26_c":61.3,"ef26_v":62.0,"name":"HUILA"},{"ini_c":20667,"ini_v":616930428,"v26_c":3677,"v26_v":104640374,"act26_c":2853,"act26_v":83134505,"ret26_c":824,"ret26_v":21505869,"ret_pre_c":1636,"ret_pre_v":42378755,"act_c":21884,"act_v":657686178,"crec_c":1217,"crec_v":40755750,"crec_pct_c":5.9,"crec_pct_v":6.6,"ef26_c":77.6,"ef26_v":79.4,"name":"VALLE NORTE"},{"ini_c":15523,"ini_v":434652058,"v26_c":4137,"v26_v":117920864,"act26_c":2745,"act26_v":82411823,"ret26_c":1392,"ret26_v":35509041,"ret_pre_c":2025,"ret_pre_v":54755200,"act_c":16243,"act_v":462308681,"crec_c":720,"crec_v":27656623,"crec_pct_c":4.6,"crec_pct_v":6.4,"ef26_c":66.4,"ef26_v":69.9,"name":"TOLIMA NORTE"},{"ini_c":20809,"ini_v":603553314,"v26_c":3424,"v26_v":82845310,"act26_c":2605,"act26_v":63215650,"ret26_c":819,"ret26_v":19629660,"ret_pre_c":1485,"ret_pre_v":36926521,"act_c":21929,"act_v":629842443,"crec_c":1120,"crec_v":26289129,"crec_pct_c":5.4,"crec_pct_v":4.4,"ef26_c":76.1,"ef26_v":76.3,"name":"CALDAS"},{"ini_c":26252,"ini_v":803999952,"v26_c":5332,"v26_v":151344179,"act26_c":3799,"act26_v":106971999,"ret26_c":1533,"ret26_v":44372180,"ret_pre_c":2837,"ret_pre_v":81507693,"act_c":27214,"act_v":829464258,"crec_c":962,"crec_v":25464306,"crec_pct_c":3.7,"crec_pct_v":3.2,"ef26_c":71.2,"ef26_v":70.7,"name":"RISARALDA"},{"ini_c":16962,"ini_v":558092045,"v26_c":8185,"v26_v":255119605,"act26_c":4775,"act26_v":150182638,"ret26_c":3410,"ret26_v":104936967,"ret_pre_c":4022,"ret_pre_v":130235917,"act_c":17715,"act_v":578038766,"crec_c":753,"crec_v":19946721,"crec_pct_c":4.4,"crec_pct_v":3.6,"ef26_c":58.3,"ef26_v":58.9,"name":"ANTIOQUIA"},{"ini_c":4892,"ini_v":150966798,"v26_c":1810,"v26_v":60784773,"act26_c":1351,"act26_v":43393623,"ret26_c":459,"ret26_v":17391150,"ret_pre_c":927,"ret_pre_v":24393750,"act_c":5316,"act_v":169966671,"crec_c":424,"crec_v":18999873,"crec_pct_c":8.7,"crec_pct_v":12.6,"ef26_c":74.6,"ef26_v":71.4,"name":"CUNDINAMARCA"},{"ini_c":12508,"ini_v":370940638,"v26_c":4134,"v26_v":111587582,"act26_c":2425,"act26_v":65817762,"ret26_c":1709,"ret26_v":45769820,"ret_pre_c":2128,"ret_pre_v":58015550,"act_c":12805,"act_v":378742850,"crec_c":297,"crec_v":7802212,"crec_pct_c":2.4,"crec_pct_v":2.1,"ef26_c":58.7,"ef26_v":59.0,"name":"TOLIMA SUR"},{"ini_c":3513,"ini_v":106418142,"v26_c":1943,"v26_v":56208140,"act26_c":1128,"act26_v":33214395,"ret26_c":815,"ret26_v":22993745,"ret_pre_c":860,"ret_pre_v":26288025,"act_c":3781,"act_v":113344512,"crec_c":268,"crec_v":6926370,"crec_pct_c":7.6,"crec_pct_v":6.5,"ef26_c":58.1,"ef26_v":59.1,"name":"CAUCA"},{"ini_c":2303,"ini_v":74176254,"v26_c":2071,"v26_v":58870135,"act26_c":1068,"act26_v":30366185,"ret26_c":1003,"ret26_v":28503950,"ret_pre_c":759,"ret_pre_v":23926511,"act_c":2612,"act_v":80615928,"crec_c":309,"crec_v":6439674,"crec_pct_c":13.4,"crec_pct_v":8.7,"ef26_c":51.6,"ef26_v":51.6,"name":"BOGOTA"},{"ini_c":3756,"ini_v":98033565,"v26_c":1933,"v26_v":52968099,"act26_c":1209,"act26_v":33259099,"ret26_c":724,"ret26_v":19709000,"ret_pre_c":1002,"ret_pre_v":27738698,"act_c":3963,"act_v":103553966,"crec_c":207,"crec_v":5520401,"crec_pct_c":5.5,"crec_pct_v":5.6,"ef26_c":62.5,"ef26_v":62.8,"name":"SANTANDER"},{"ini_c":1269,"ini_v":33311567,"v26_c":831,"v26_v":24678000,"act26_c":474,"act26_v":14641350,"ret26_c":357,"ret26_v":10036650,"ret_pre_c":438,"ret_pre_v":11400500,"act_c":1305,"act_v":36552417,"crec_c":36,"crec_v":3240850,"crec_pct_c":2.8,"crec_pct_v":9.7,"ef26_c":57.0,"ef26_v":59.3,"name":"META"},{"ini_c":107,"ini_v":2152250,"v26_c":59,"v26_v":1359400,"act26_c":45,"act26_v":968400,"ret26_c":14,"ret26_v":391000,"ret_pre_c":4,"ret_pre_v":63400,"act_c":148,"act_v":3057250,"crec_c":41,"crec_v":905000,"crec_pct_c":38.3,"crec_pct_v":42.0,"ef26_c":76.3,"ef26_v":71.2,"name":"VALLE CENTRO-PALMIRA"},{"ini_c":4,"ini_v":123000,"v26_c":28,"v26_v":804700,"act26_c":7,"act26_v":223250,"ret26_c":21,"ret26_v":581450,"ret_pre_c":4,"ret_pre_v":123000,"act_c":7,"act_v":223250,"crec_c":3,"crec_v":100250,"crec_pct_c":75.0,"crec_pct_v":81.5,"ef26_c":25.0,"ef26_v":27.7,"name":"OPERACION NACIONAL"},{"ini_c":0,"ini_v":0,"v26_c":9,"v26_v":295450,"act26_c":3,"act26_v":54000,"ret26_c":6,"ret26_v":241450,"ret_pre_c":0,"ret_pre_v":0,"act_c":3,"act_v":54000,"crec_c":3,"crec_v":54000,"crec_pct_c":0.0,"crec_pct_v":0.0,"ef26_c":33.3,"ef26_v":18.3,"name":"ANALISTA"},{"ini_c":466,"ini_v":14837267,"v26_c":145,"v26_v":4466860,"act26_c":59,"act26_v":1771200,"ret26_c":86,"ret26_v":2695660,"ret_pre_c":179,"ret_pre_v":5518800,"act_c":346,"act_v":11089667,"crec_c":-120,"crec_v":-3747600,"crec_pct_c":-25.8,"crec_pct_v":-25.3,"ef26_c":40.7,"ef26_v":39.7,"name":"PUTUMAYO"}],"nac_curve":[{"ym":"Inicio Ene","act_c":217315,"act_v":6617134276,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":219227,"act_v":6672866082,"altas_c":5801,"altas_v":172425840,"ret_c":3889,"ret_v":116694034},{"ym":"2026-02","act_c":220485,"act_v":6711104453,"altas_c":6206,"altas_v":185508068,"ret_c":4948,"ret_v":147269697},{"ym":"2026-03","act_c":223003,"act_v":6793644892,"altas_c":7165,"altas_v":216222739,"ret_c":4647,"ret_v":133682300},{"ym":"2026-04","act_c":221309,"act_v":6742673015,"altas_c":6213,"altas_v":186263469,"ret_c":7907,"ret_v":237235347},{"ym":"2026-05","act_c":223923,"act_v":6823799834,"altas_c":6974,"altas_v":208224593,"ret_c":4360,"ret_v":127097774},{"ym":"2026-06","act_c":226463,"act_v":6902106141,"altas_c":6744,"altas_v":205172267,"ret_c":4204,"ret_v":126865960},{"ym":"2026-07","act_c":225241,"act_v":6905346160,"altas_c":6999,"altas_v":204483325,"ret_c":8221,"ret_v":201243306},{"ym":"2026-08","act_c":227705,"act_v":6979683654,"altas_c":6871,"altas_v":200107328,"ret_c":4407,"ret_v":125769834},{"ym":"2026-09","act_c":229883,"act_v":7052059521,"altas_c":7038,"altas_v":211315066,"ret_c":4860,"ret_v":138939199},{"ym":"2026-10","act_c":231061,"act_v":7117672998,"altas_c":7219,"altas_v":235501744,"ret_c":6041,"ret_v":169888267},{"ym":"2026-11","act_c":230590,"act_v":7102272332,"altas_c":5079,"altas_v":174551251,"ret_c":5550,"ret_v":189951917},{"ym":"2026-12","act_c":230878,"act_v":7111188682,"altas_c":288,"altas_v":8916350,"ret_c":0,"ret_v":0}],"bog_curve":[{"ym":"Inicio Ene","act_c":2303,"act_v":74176254,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":2357,"act_v":75379854,"altas_c":160,"altas_v":4401200,"ret_c":106,"ret_v":3197600},{"ym":"2026-02","act_c":2412,"act_v":77138953,"altas_c":194,"altas_v":6111700,"ret_c":139,"ret_v":4352601},{"ym":"2026-03","act_c":2504,"act_v":80063503,"altas_c":207,"altas_v":6444850,"ret_c":115,"ret_v":3520300},{"ym":"2026-04","act_c":2488,"act_v":78929953,"altas_c":189,"altas_v":5387100,"ret_c":205,"ret_v":6520650},{"ym":"2026-05","act_c":2613,"act_v":82430643,"altas_c":236,"altas_v":6630000,"ret_c":111,"ret_v":3129310},{"ym":"2026-06","act_c":2735,"act_v":84626893,"altas_c":254,"altas_v":6583050,"ret_c":132,"ret_v":4386800},{"ym":"2026-07","act_c":2790,"act_v":84780593,"altas_c":249,"altas_v":5769350,"ret_c":194,"ret_v":5615650},{"ym":"2026-08","act_c":2912,"act_v":88527093,"altas_c":269,"altas_v":7903750,"ret_c":147,"ret_v":4157250},{"ym":"2026-09","act_c":3021,"act_v":92378218,"altas_c":239,"altas_v":7459175,"ret_c":130,"ret_v":3608050},{"ym":"2026-10","act_c":2862,"act_v":89032228,"altas_c":73,"altas_v":2160460,"ret_c":232,"ret_v":5506450},{"ym":"2026-11","act_c":2612,"act_v":80615928,"altas_c":1,"altas_v":19500,"ret_c":251,"ret_v":8435800}],"bog_v26_mes":[{"ym":"2026-01","tot_c":160,"act_c":58,"ret_c":102,"ef":36.2,"act_v":1552800,"ret_v":2848400},{"ym":"2026-02","tot_c":194,"act_c":53,"ret_c":141,"ef":27.3,"act_v":1558050,"ret_v":4553650},{"ym":"2026-03","tot_c":207,"act_c":69,"ret_c":138,"ef":33.3,"act_v":2128250,"ret_v":4316600},{"ym":"2026-04","tot_c":189,"act_c":56,"ret_c":133,"ef":29.6,"act_v":1676100,"ret_v":3711000},{"ym":"2026-05","tot_c":236,"act_c":96,"ret_c":140,"ef":40.7,"act_v":2563350,"ret_v":4066650},{"ym":"2026-06","tot_c":254,"act_c":115,"ret_c":139,"ef":45.3,"act_v":3031300,"ret_v":3551750},{"ym":"2026-07","tot_c":249,"act_c":161,"ret_c":88,"ef":64.7,"act_v":3793700,"ret_v":1975650},{"ym":"2026-08","tot_c":269,"act_c":187,"ret_c":82,"ef":69.5,"act_v":5574350,"ret_v":2329400},{"ym":"2026-09","tot_c":239,"act_c":203,"ret_c":36,"ef":84.9,"act_v":6424125,"ret_v":1035050},{"ym":"2026-10","tot_c":73,"act_c":69,"ret_c":4,"ef":94.5,"act_v":2044660,"ret_v":115800},{"ym":"2026-11","tot_c":1,"act_c":1,"ret_c":0,"ef":100.0,"act_v":19500,"ret_v":0}],"bog_causales":[{"name":"R11 No Localizado","cnt":768,"val":23806951},{"name":"R42 Medios Electronicos - No Cumple El Compromiso De Pago","cnt":329,"val":9809810},{"name":"R46 Venta Call No Pago","cnt":193,"val":5014750},{"name":"R31 Sin Compromiso","cnt":164,"val":4870550},{"name":"R41 Estatus Comercial Sin Gestión","cnt":88,"val":2009400},{"name":"SIN CAUSAL","cnt":44,"val":1051000},{"name":"R31 Sin Compromiso(sin Inicial, Fiada, Encuesta)","cnt":36,"val":973900},{"name":"R15 Falta De Dinero Y/o Incapacidad Economica","cnt":30,"val":1151950},{"name":"R04 Cambio  Otra Entidad","cnt":29,"val":946400},{"name":"R25 Retiro Sin Justificacion(no Da Mas Informacion)","cnt":26,"val":1022700},{"name":"R09 Compromiso Por Oficina Y No Cancela","cnt":15,"val":367800},{"name":"R17 Famliar Lo Tiene Vinculado","cnt":8,"val":287150}]},"INDIVIDUAL":{"nacional":{"ini_c":197884,"ini_v":6109701324,"v26_c":67948,"v26_v":2024236945,"act26_c":43755,"act26_v":1307599152,"ret26_c":24193,"ret26_v":716637793,"ret_pre_c":30820,"ret_pre_v":893960540,"act_c":210819,"act_v":6523339936,"crec_c":12935,"crec_v":413638612,"crec_pct_c":6.5,"crec_pct_v":6.8,"ef26_c":64.4,"ef26_v":64.6},"bogota":{"ini_c":2224,"ini_v":72658561,"v26_c":1920,"v26_v":56162875,"act26_c":940,"act26_v":28216325,"ret26_c":980,"ret26_v":27946550,"ret_pre_c":738,"ret_pre_v":23432911,"act_c":2426,"act_v":77441975,"crec_c":202,"crec_v":4783414,"crec_pct_c":9.1,"crec_pct_v":6.6,"ef26_c":49.0,"ef26_v":50.2},"regionales":[{"ini_c":2161,"ini_v":77428597,"v26_c":5947,"v26_v":199848792,"act26_c":3217,"act26_v":111284845,"ret26_c":2730,"ret26_v":88563947,"ret_pre_c":573,"ret_pre_v":20234587,"act_c":4805,"act_v":168478855,"crec_c":2644,"crec_v":91050258,"crec_pct_c":122.4,"crec_pct_v":117.6,"ef26_c":54.1,"ef26_v":55.7,"name":"ATLANTICO"},{"ini_c":28620,"ini_v":843015814,"v26_c":6334,"v26_v":196385715,"act26_c":4589,"act26_v":145640465,"ret26_c":1745,"ret26_v":50745250,"ret_pre_c":4365,"ret_pre_v":89457165,"act_c":28844,"act_v":899199114,"crec_c":224,"crec_v":56183300,"crec_pct_c":0.8,"crec_pct_v":6.7,"ef26_c":72.5,"ef26_v":74.2,"name":"VALLE CENTRO"},{"ini_c":25309,"ini_v":762988500,"v26_c":6548,"v26_v":167697580,"act26_c":4657,"act26_v":118766100,"ret26_c":1891,"ret26_v":48931480,"ret_pre_c":2502,"ret_pre_v":66002800,"act_c":27464,"act_v":815751800,"crec_c":2155,"crec_v":52763300,"crec_pct_c":8.5,"crec_pct_v":6.9,"ef26_c":71.1,"ef26_v":70.8,"name":"QUINDIO"},{"ini_c":13535,"ini_v":479999120,"v26_c":6570,"v26_v":219175529,"act26_c":4478,"act26_v":150442459,"ret26_c":2092,"ret26_v":68733070,"ret_pre_c":3058,"ret_pre_v":103960150,"act_c":14955,"act_v":526481429,"crec_c":1420,"crec_v":46482309,"crec_pct_c":10.5,"crec_pct_v":9.7,"ef26_c":68.2,"ef26_v":68.6,"name":"VALLE SUR"},{"ini_c":12189,"ini_v":401786693,"v26_c":7851,"v26_v":268032422,"act26_c":4745,"act26_v":163418332,"ret26_c":3106,"ret26_v":104614090,"ret_pre_c":3732,"ret_pre_v":125900742,"act_c":13202,"act_v":439304283,"crec_c":1013,"crec_v":37517590,"crec_pct_c":8.3,"crec_pct_v":9.3,"ef26_c":60.4,"ef26_v":61.0,"name":"HUILA"},{"ini_c":17862,"ini_v":559927350,"v26_c":3198,"v26_v":85480220,"act26_c":2454,"act26_v":66067070,"ret26_c":744,"ret26_v":19413150,"ret_pre_c":1441,"ret_pre_v":38809550,"act_c":18875,"act_v":587184870,"crec_c":1013,"crec_v":27257520,"crec_pct_c":5.7,"crec_pct_v":4.9,"ef26_c":76.7,"ef26_v":77.3,"name":"VALLE NORTE"},{"ini_c":19941,"ini_v":578468110,"v26_c":3243,"v26_v":75110960,"act26_c":2456,"act26_v":56192850,"ret26_c":787,"ret26_v":18918110,"ret_pre_c":1397,"ret_pre_v":35224800,"act_c":21000,"act_v":599436160,"crec_c":1059,"crec_v":20968050,"crec_pct_c":5.3,"crec_pct_v":3.6,"ef26_c":75.7,"ef26_v":74.8,"name":"CALDAS"},{"ini_c":21083,"ini_v":676698207,"v26_c":4526,"v26_v":130301607,"act26_c":3153,"act26_v":89656477,"ret26_c":1373,"ret26_v":40645130,"ret_pre_c":2215,"ret_pre_v":70986560,"act_c":22021,"act_v":695368124,"crec_c":938,"crec_v":18669917,"crec_pct_c":4.4,"crec_pct_v":2.8,"ef26_c":69.7,"ef26_v":68.8,"name":"RISARALDA"},{"ini_c":3374,"ini_v":103510700,"v26_c":1375,"v26_v":38349223,"act26_c":1002,"act26_v":28441423,"ret26_c":373,"ret26_v":9907800,"ret_pre_c":406,"ret_pre_v":11905550,"act_c":3970,"act_v":120046573,"crec_c":596,"crec_v":16535873,"crec_pct_c":17.7,"crec_pct_v":16.0,"ef26_c":72.9,"ef26_v":74.2,"name":"CUNDINAMARCA"},{"ini_c":14906,"ini_v":415046100,"v26_c":3981,"v26_v":103463624,"act26_c":2606,"act26_v":68493783,"ret26_c":1375,"ret26_v":34969841,"ret_pre_c":1961,"ret_pre_v":53223700,"act_c":15551,"act_v":430316183,"crec_c":645,"crec_v":15270083,"crec_pct_c":4.3,"crec_pct_v":3.7,"ef26_c":65.5,"ef26_v":66.2,"name":"TOLIMA NORTE"},{"ini_c":16772,"ini_v":551642098,"v26_c":7923,"v26_v":246540680,"act26_c":4541,"act26_v":142440830,"ret26_c":3382,"ret26_v":104099850,"ret_pre_c":3973,"ret_pre_v":128782850,"act_c":17340,"act_v":565300078,"crec_c":568,"crec_v":13657980,"crec_pct_c":3.4,"crec_pct_v":2.5,"ef26_c":57.3,"ef26_v":57.8,"name":"ANTIOQUIA"},{"ini_c":3467,"ini_v":104634925,"v26_c":1867,"v26_v":54528090,"act26_c":1107,"act26_v":32591245,"ret26_c":760,"ret26_v":21936845,"ret_pre_c":851,"ret_pre_v":26029325,"act_c":3723,"act_v":111196845,"crec_c":256,"crec_v":6561920,"crec_pct_c":7.4,"crec_pct_v":6.3,"ef26_c":59.3,"ef26_v":59.8,"name":"CAUCA"},{"ini_c":12422,"ini_v":367207499,"v26_c":4051,"v26_v":108201110,"act26_c":2370,"act26_v":63676790,"ret26_c":1681,"ret26_v":44524320,"ret_pre_c":2107,"ret_pre_v":57470750,"act_c":12685,"act_v":373413539,"crec_c":263,"crec_v":6206040,"crec_pct_c":2.1,"crec_pct_v":1.7,"ef26_c":58.5,"ef26_v":58.9,"name":"TOLIMA SUR"},{"ini_c":2224,"ini_v":72658561,"v26_c":1920,"v26_v":56162875,"act26_c":940,"act26_v":28216325,"ret26_c":980,"ret26_v":27946550,"ret_pre_c":738,"ret_pre_v":23432911,"act_c":2426,"act_v":77441975,"crec_c":202,"crec_v":4783414,"crec_pct_c":9.1,"crec_pct_v":6.6,"ef26_c":49.0,"ef26_v":50.2,"name":"BOGOTA"},{"ini_c":1266,"ini_v":33121500,"v26_c":813,"v26_v":24169800,"act26_c":458,"act26_v":14181150,"ret26_c":355,"ret26_v":9988650,"ret_pre_c":436,"ret_pre_v":11337100,"act_c":1288,"act_v":35965550,"crec_c":22,"crec_v":2844050,"crec_pct_c":1.7,"crec_pct_v":8.6,"ef26_c":56.3,"ef26_v":58.7,"name":"META"},{"ini_c":2290,"ini_v":66887850,"v26_c":1620,"v26_v":45260508,"act26_c":914,"act26_v":26079358,"ret26_c":706,"ret26_v":19181150,"ret_pre_c":884,"ret_pre_v":25611600,"act_c":2320,"act_v":67355608,"crec_c":30,"crec_v":467758,"crec_pct_c":1.3,"crec_pct_v":0.7,"ef26_c":56.4,"ef26_v":57.6,"name":"SANTANDER"},{"ini_c":4,"ini_v":123000,"v26_c":27,"v26_v":765900,"act26_c":6,"act26_v":184450,"ret26_c":21,"ret26_v":581450,"ret_pre_c":4,"ret_pre_v":123000,"act_c":6,"act_v":184450,"crec_c":2,"crec_v":61450,"crec_pct_c":50.0,"crec_pct_v":50.0,"ef26_c":22.2,"ef26_v":24.1,"name":"OPERACION NACIONAL"},{"ini_c":0,"ini_v":0,"v26_c":9,"v26_v":295450,"act26_c":3,"act26_v":54000,"ret26_c":6,"ret26_v":241450,"ret_pre_c":0,"ret_pre_v":0,"act_c":3,"act_v":54000,"crec_c":3,"crec_v":54000,"crec_pct_c":0.0,"crec_pct_v":0.0,"ef26_c":33.3,"ef26_v":18.3,"name":"ANALISTA"},{"ini_c":459,"ini_v":14556700,"v26_c":145,"v26_v":4466860,"act26_c":59,"act26_v":1771200,"ret26_c":86,"ret26_v":2695660,"ret_pre_c":177,"ret_pre_v":5467400,"act_c":341,"act_v":10860500,"crec_c":-118,"crec_v":-3696200,"crec_pct_c":-25.7,"crec_pct_v":-25.4,"ef26_c":40.7,"ef26_v":39.7,"name":"PUTUMAYO"}],"nac_curve":[{"ym":"Inicio Ene","act_c":197884,"act_v":6109701324,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":199918,"act_v":6166655033,"altas_c":5512,"altas_v":163478979,"ret_c":3478,"ret_v":106525270},{"ym":"2026-02","act_c":201677,"act_v":6217551772,"altas_c":5904,"altas_v":177353940,"ret_c":4145,"ret_v":126457201},{"ym":"2026-03","act_c":204022,"act_v":6293973198,"altas_c":6712,"altas_v":203634963,"ret_c":4367,"ret_v":127213537},{"ym":"2026-04","act_c":202155,"act_v":6237554232,"altas_c":5751,"altas_v":174057555,"ret_c":7618,"ret_v":230476521},{"ym":"2026-05","act_c":204803,"act_v":6316591712,"altas_c":6619,"altas_v":198013145,"ret_c":3971,"ret_v":118975665},{"ym":"2026-06","act_c":207113,"act_v":6380075467,"altas_c":6306,"altas_v":185406400,"ret_c":3996,"ret_v":121922645},{"ym":"2026-07","act_c":205965,"act_v":6383174141,"altas_c":6639,"altas_v":193454329,"ret_c":7787,"ret_v":190355655},{"ym":"2026-08","act_c":208309,"act_v":6453481298,"altas_c":6454,"altas_v":188520380,"ret_c":4110,"ret_v":118213223},{"ym":"2026-09","act_c":210519,"act_v":6520717070,"altas_c":6633,"altas_v":197401278,"ret_c":4423,"ret_v":130165506},{"ym":"2026-10","act_c":211349,"act_v":6554180968,"altas_c":6584,"altas_v":196873441,"ret_c":5754,"ret_v":163409543},{"ym":"2026-11","act_c":210616,"act_v":6516639086,"altas_c":4651,"altas_v":139872485,"ret_c":5384,"ret_v":177414367},{"ym":"2026-12","act_c":210799,"act_v":6522809136,"altas_c":183,"altas_v":6170050,"ret_c":0,"ret_v":0}],"bog_curve":[{"ym":"Inicio Ene","act_c":2224,"act_v":72658561,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":2265,"act_v":73645161,"altas_c":147,"altas_v":4184200,"ret_c":106,"ret_v":3197600},{"ym":"2026-02","act_c":2312,"act_v":75257160,"altas_c":185,"altas_v":5954600,"ret_c":138,"ret_v":4342601},{"ym":"2026-03","act_c":2394,"act_v":77938260,"altas_c":190,"altas_v":5997600,"ret_c":108,"ret_v":3316500},{"ym":"2026-04","act_c":2372,"act_v":76677610,"altas_c":179,"altas_v":5196500,"ret_c":201,"ret_v":6457150},{"ym":"2026-05","act_c":2489,"act_v":80105650,"altas_c":224,"altas_v":6468850,"ret_c":107,"ret_v":3040810},{"ym":"2026-06","act_c":2576,"act_v":81774700,"altas_c":218,"altas_v":6037850,"ret_c":131,"ret_v":4368800},{"ym":"2026-07","act_c":2628,"act_v":81892800,"altas_c":240,"altas_v":5626250,"ret_c":188,"ret_v":5508150},{"ym":"2026-08","act_c":2727,"act_v":85265100,"altas_c":242,"altas_v":7374150,"ret_c":143,"ret_v":4001850},{"ym":"2026-09","act_c":2836,"act_v":89234925,"altas_c":230,"altas_v":7321875,"ret_c":121,"ret_v":3352050},{"ym":"2026-10","act_c":2669,"act_v":85729475,"altas_c":65,"altas_v":2001000,"ret_c":232,"ret_v":5506450},{"ym":"2026-11","act_c":2426,"act_v":77441975,"altas_c":0,"altas_v":0,"ret_c":243,"ret_v":8287500}],"bog_v26_mes":[{"ym":"2026-01","tot_c":147,"act_c":48,"ret_c":99,"ef":32.7,"act_v":1365800,"ret_v":2818400},{"ym":"2026-02","tot_c":185,"act_c":47,"ret_c":138,"ef":25.4,"act_v":1471050,"ret_v":4483550},{"ym":"2026-03","tot_c":190,"act_c":57,"ret_c":133,"ef":30.0,"act_v":1872500,"ret_v":4125100},{"ym":"2026-04","tot_c":179,"act_c":48,"ret_c":131,"ef":26.8,"act_v":1519500,"ret_v":3677000},{"ym":"2026-05","tot_c":224,"act_c":84,"ret_c":140,"ef":37.5,"act_v":2402200,"ret_v":4066650},{"ym":"2026-06","tot_c":218,"act_c":83,"ret_c":135,"ef":38.1,"act_v":2563900,"ret_v":3473950},{"ym":"2026-07","tot_c":240,"act_c":153,"ret_c":87,"ef":63.7,"act_v":3660600,"ret_v":1965650},{"ym":"2026-08","tot_c":242,"act_c":165,"ret_c":77,"ef":68.2,"act_v":5188750,"ret_v":2185400},{"ym":"2026-09","tot_c":230,"act_c":194,"ret_c":36,"ef":84.3,"act_v":6286825,"ret_v":1035050},{"ym":"2026-10","tot_c":65,"act_c":61,"ret_c":4,"ef":93.8,"act_v":1885200,"ret_v":115800}],"bog_causales":[{"name":"R11 No Localizado","cnt":768,"val":23806951},{"name":"R42 Medios Electronicos - No Cumple El Compromiso De Pago","cnt":329,"val":9809810},{"name":"R46 Venta Call No Pago","cnt":193,"val":5014750},{"name":"R31 Sin Compromiso","cnt":164,"val":4870550},{"name":"R41 Estatus Comercial Sin Gestión","cnt":88,"val":2009400},{"name":"R31 Sin Compromiso(sin Inicial, Fiada, Encuesta)","cnt":36,"val":973900},{"name":"R15 Falta De Dinero Y/o Incapacidad Economica","cnt":30,"val":1151950},{"name":"R04 Cambio  Otra Entidad","cnt":29,"val":946400},{"name":"R25 Retiro Sin Justificacion(no Da Mas Informacion)","cnt":26,"val":1022700},{"name":"R09 Compromiso Por Oficina Y No Cancela","cnt":15,"val":367800},{"name":"R17 Famliar Lo Tiene Vinculado","cnt":8,"val":287150},{"name":"R47 Retiro Por Fidelizacion","cnt":5,"val":213000}]},"EMPRESARIAL":{"nacional":{"ini_c":19431,"ini_v":507432952,"v26_c":4649,"v26_v":184455096,"act26_c":3814,"act26_v":154293914,"ret26_c":835,"ret26_v":30161182,"ret_pre_c":3166,"ret_pre_v":73347320,"act_c":20079,"act_v":588379546,"crec_c":648,"crec_v":80946594,"crec_pct_c":3.3,"crec_pct_v":16.0,"ef26_c":82.0,"ef26_v":83.6},"bogota":{"ini_c":79,"ini_v":1517693,"v26_c":151,"v26_v":2707260,"act26_c":128,"act26_v":2149860,"ret26_c":23,"ret26_v":557400,"ret_pre_c":21,"ret_pre_v":493600,"act_c":186,"act_v":3173953,"crec_c":107,"crec_v":1656260,"crec_pct_c":135.4,"crec_pct_v":109.1,"ef26_c":84.8,"ef26_v":79.4},"regionales":[{"ini_c":2805,"ini_v":57003078,"v26_c":479,"v26_v":19160154,"act26_c":399,"act26_v":17067435,"ret26_c":80,"ret26_v":2092719,"ret_pre_c":195,"ret_pre_v":3569205,"act_c":3009,"act_v":70501308,"crec_c":204,"crec_v":13498230,"crec_pct_c":7.3,"crec_pct_v":23.7,"ef26_c":83.3,"ef26_v":89.1,"name":"VALLE NORTE"},{"ini_c":1254,"ini_v":31757950,"v26_c":542,"v26_v":17244940,"act26_c":448,"act26_v":14474840,"ret26_c":94,"ret26_v":2770100,"ret_pre_c":83,"ret_pre_v":1836210,"act_c":1619,"act_v":44396580,"crec_c":365,"crec_v":12638630,"crec_pct_c":29.1,"crec_pct_v":39.8,"ef26_c":82.7,"ef26_v":83.9,"name":"VALLE CENTRO"},{"ini_c":622,"ini_v":16993498,"v26_c":264,"v26_v":19527766,"act26_c":228,"act26_v":14869016,"ret26_c":36,"ret26_v":4658750,"ret_pre_c":81,"ret_pre_v":2302475,"act_c":769,"act_v":29560039,"crec_c":147,"crec_v":12566541,"crec_pct_c":23.6,"crec_pct_v":73.9,"ef26_c":86.4,"ef26_v":76.1,"name":"HUILA"},{"ini_c":617,"ini_v":19605958,"v26_c":156,"v26_v":14457240,"act26_c":139,"act26_v":13918040,"ret26_c":17,"ret26_v":539200,"ret_pre_c":64,"ret_pre_v":1531500,"act_c":692,"act_v":31992498,"crec_c":75,"crec_v":12386540,"crec_pct_c":12.2,"crec_pct_v":63.2,"ef26_c":89.1,"ef26_v":96.3,"name":"TOLIMA NORTE"},{"ini_c":1350,"ini_v":46675305,"v26_c":315,"v26_v":14482796,"act26_c":283,"act26_v":13466000,"ret26_c":32,"ret26_v":1016796,"ret_pre_c":201,"ret_pre_v":5643500,"act_c":1432,"act_v":54497805,"crec_c":82,"crec_v":7822500,"crec_pct_c":6.1,"crec_pct_v":16.8,"ef26_c":89.8,"ef26_v":93.0,"name":"VALLE SUR"},{"ini_c":5169,"ini_v":127301745,"v26_c":806,"v26_v":21042572,"act26_c":646,"act26_v":17315522,"ret26_c":160,"ret26_v":3727050,"ret_pre_c":622,"ret_pre_v":10521133,"act_c":5193,"act_v":134096134,"crec_c":24,"crec_v":6794389,"crec_pct_c":0.5,"crec_pct_v":5.3,"ef26_c":80.1,"ef26_v":82.3,"name":"RISARALDA"},{"ini_c":190,"ini_v":6449947,"v26_c":262,"v26_v":8578925,"act26_c":234,"act26_v":7741808,"ret26_c":28,"ret26_v":837117,"ret_pre_c":49,"ret_pre_v":1453067,"act_c":375,"act_v":12738688,"crec_c":185,"crec_v":6288741,"crec_pct_c":97.4,"crec_pct_v":97.5,"ef26_c":89.3,"ef26_v":90.2,"name":"ANTIOQUIA"},{"ini_c":868,"ini_v":25085204,"v26_c":181,"v26_v":7734350,"act26_c":149,"act26_v":7022800,"ret26_c":32,"ret26_v":711550,"ret_pre_c":88,"ret_pre_v":1701721,"act_c":929,"act_v":30406283,"crec_c":61,"crec_v":5321079,"crec_pct_c":7.0,"crec_pct_v":21.2,"ef26_c":82.3,"ef26_v":90.8,"name":"CALDAS"},{"ini_c":1466,"ini_v":31145715,"v26_c":313,"v26_v":7707591,"act26_c":295,"act26_v":7179741,"ret26_c":18,"ret26_v":527850,"ret_pre_c":118,"ret_pre_v":2127098,"act_c":1643,"act_v":36198358,"crec_c":177,"crec_v":5052643,"crec_pct_c":12.1,"crec_pct_v":16.2,"ef26_c":94.2,"ef26_v":93.2,"name":"SANTANDER"},{"ini_c":1518,"ini_v":47456098,"v26_c":435,"v26_v":22435550,"act26_c":349,"act26_v":14952200,"ret26_c":86,"ret26_v":7483350,"ret_pre_c":521,"ret_pre_v":12488200,"act_c":1346,"act_v":49920098,"crec_c":-172,"crec_v":2464000,"crec_pct_c":-11.3,"crec_pct_v":5.2,"ef26_c":80.2,"ef26_v":66.6,"name":"CUNDINAMARCA"},{"ini_c":2532,"ini_v":64606361,"v26_c":443,"v26_v":9514880,"act26_c":329,"act26_v":7553180,"ret26_c":114,"ret26_v":1961700,"ret_pre_c":389,"ret_pre_v":5599250,"act_c":2472,"act_v":66560291,"crec_c":-60,"crec_v":1953930,"crec_pct_c":-2.4,"crec_pct_v":3.0,"ef26_c":74.3,"ef26_v":79.4,"name":"QUINDIO"},{"ini_c":79,"ini_v":1517693,"v26_c":151,"v26_v":2707260,"act26_c":128,"act26_v":2149860,"ret26_c":23,"ret26_v":557400,"ret_pre_c":21,"ret_pre_v":493600,"act_c":186,"act_v":3173953,"crec_c":107,"crec_v":1656260,"crec_pct_c":135.4,"crec_pct_v":109.1,"ef26_c":84.8,"ef26_v":79.4,"name":"BOGOTA"},{"ini_c":86,"ini_v":3733139,"v26_c":83,"v26_v":3386472,"act26_c":55,"act26_v":2140972,"ret26_c":28,"ret26_v":1245500,"ret_pre_c":21,"ret_pre_v":544800,"act_c":120,"act_v":5329311,"crec_c":34,"crec_v":1596172,"crec_pct_c":39.5,"crec_pct_v":42.8,"ef26_c":66.3,"ef26_v":63.2,"name":"TOLIMA SUR"},{"ini_c":107,"ini_v":2152250,"v26_c":59,"v26_v":1359400,"act26_c":45,"act26_v":968400,"ret26_c":14,"ret26_v":391000,"ret_pre_c":4,"ret_pre_v":63400,"act_c":148,"act_v":3057250,"crec_c":41,"crec_v":905000,"crec_pct_c":38.3,"crec_pct_v":42.0,"ef26_c":76.3,"ef26_v":71.2,"name":"VALLE CENTRO-PALMIRA"},{"ini_c":3,"ini_v":190067,"v26_c":18,"v26_v":508200,"act26_c":16,"act26_v":460200,"ret26_c":2,"ret26_v":48000,"ret_pre_c":2,"ret_pre_v":63400,"act_c":17,"act_v":586867,"crec_c":14,"crec_v":396800,"crec_pct_c":466.7,"crec_pct_v":208.8,"ef26_c":88.9,"ef26_v":90.6,"name":"META"},{"ini_c":46,"ini_v":1783217,"v26_c":76,"v26_v":1680050,"act26_c":21,"act26_v":623150,"ret26_c":55,"ret26_v":1056900,"ret_pre_c":9,"ret_pre_v":258700,"act_c":58,"act_v":2147667,"crec_c":12,"crec_v":364450,"crec_pct_c":26.1,"crec_pct_v":20.4,"ef26_c":27.6,"ef26_v":37.1,"name":"CAUCA"},{"ini_c":0,"ini_v":0,"v26_c":1,"v26_v":38800,"act26_c":1,"act26_v":38800,"ret26_c":0,"ret26_v":0,"ret_pre_c":0,"ret_pre_v":0,"act_c":1,"act_v":38800,"crec_c":1,"crec_v":38800,"crec_pct_c":0.0,"crec_pct_v":0.0,"ef26_c":100.0,"ef26_v":100.0,"name":"OPERACION NACIONAL"},{"ini_c":7,"ini_v":280567,"v26_c":0,"v26_v":0,"act26_c":0,"act26_v":0,"ret26_c":0,"ret26_v":0,"ret_pre_c":2,"ret_pre_v":51400,"act_c":5,"act_v":229167,"crec_c":-2,"crec_v":-51400,"crec_pct_c":-28.6,"crec_pct_v":-18.3,"ef26_c":0.0,"ef26_v":0.0,"name":"PUTUMAYO"},{"ini_c":712,"ini_v":23695161,"v26_c":65,"v26_v":12888150,"act26_c":49,"act26_v":12351950,"ret26_c":16,"ret26_v":536200,"ret_pre_c":696,"ret_pre_v":23098661,"act_c":65,"act_v":12948450,"crec_c":-647,"crec_v":-10746711,"crec_pct_c":-90.9,"crec_pct_v":-45.4,"ef26_c":75.4,"ef26_v":95.8,"name":"ATLANTICO"}],"nac_curve":[{"ym":"Inicio Ene","act_c":19431,"act_v":507432952,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":19309,"act_v":506211049,"altas_c":289,"altas_v":8946861,"ret_c":411,"ret_v":10168764},{"ym":"2026-02","act_c":18808,"act_v":493552681,"altas_c":302,"altas_v":8154128,"ret_c":803,"ret_v":20812496},{"ym":"2026-03","act_c":18981,"act_v":499671694,"altas_c":453,"altas_v":12587776,"ret_c":280,"ret_v":6468763},{"ym":"2026-04","act_c":19154,"act_v":505118783,"altas_c":462,"altas_v":12205914,"ret_c":289,"ret_v":6758826},{"ym":"2026-05","act_c":19120,"act_v":507208122,"altas_c":355,"altas_v":10211448,"ret_c":389,"ret_v":8122109},{"ym":"2026-06","act_c":19350,"act_v":522030674,"altas_c":438,"altas_v":19765867,"ret_c":208,"ret_v":4943315},{"ym":"2026-07","act_c":19276,"act_v":522172019,"altas_c":360,"altas_v":11028996,"ret_c":434,"ret_v":10887651},{"ym":"2026-08","act_c":19396,"act_v":526202356,"altas_c":417,"altas_v":11586948,"ret_c":297,"ret_v":7556611},{"ym":"2026-09","act_c":19364,"act_v":531342451,"altas_c":405,"altas_v":13913788,"ret_c":437,"ret_v":8773693},{"ym":"2026-10","act_c":19712,"act_v":563492030,"altas_c":635,"altas_v":38628303,"ret_c":287,"ret_v":6478724},{"ym":"2026-11","act_c":19974,"act_v":585633246,"altas_c":428,"altas_v":34678766,"ret_c":166,"ret_v":12537550},{"ym":"2026-12","act_c":20079,"act_v":588379546,"altas_c":105,"altas_v":2746300,"ret_c":0,"ret_v":0}],"bog_curve":[{"ym":"Inicio Ene","act_c":79,"act_v":1517693,"altas_c":0,"altas_v":0,"ret_c":0,"ret_v":0},{"ym":"2026-01","act_c":92,"act_v":1734693,"altas_c":13,"altas_v":217000,"ret_c":0,"ret_v":0},{"ym":"2026-02","act_c":100,"act_v":1881793,"altas_c":9,"altas_v":157100,"ret_c":1,"ret_v":10000},{"ym":"2026-03","act_c":110,"act_v":2125243,"altas_c":17,"altas_v":447250,"ret_c":7,"ret_v":203800},{"ym":"2026-04","act_c":116,"act_v":2252343,"altas_c":10,"altas_v":190600,"ret_c":4,"ret_v":63500},{"ym":"2026-05","act_c":124,"act_v":2324993,"altas_c":12,"altas_v":161150,"ret_c":4,"ret_v":88500},{"ym":"2026-06","act_c":159,"act_v":2852193,"altas_c":36,"altas_v":545200,"ret_c":1,"ret_v":18000},{"ym":"2026-07","act_c":162,"act_v":2887793,"altas_c":9,"altas_v":143100,"ret_c":6,"ret_v":107500},{"ym":"2026-08","act_c":185,"act_v":3261993,"altas_c":27,"altas_v":529600,"ret_c":4,"ret_v":155400},{"ym":"2026-09","act_c":185,"act_v":3143293,"altas_c":9,"altas_v":137300,"ret_c":9,"ret_v":256000},{"ym":"2026-10","act_c":193,"act_v":3302753,"altas_c":8,"altas_v":159460,"ret_c":0,"ret_v":0},{"ym":"2026-11","act_c":186,"act_v":3173953,"altas_c":1,"altas_v":19500,"ret_c":8,"ret_v":148300}],"bog_v26_mes":[{"ym":"2026-01","tot_c":13,"act_c":10,"ret_c":3,"ef":76.9,"act_v":187000,"ret_v":30000},{"ym":"2026-02","tot_c":9,"act_c":6,"ret_c":3,"ef":66.7,"act_v":87000,"ret_v":70100},{"ym":"2026-03","tot_c":17,"act_c":12,"ret_c":5,"ef":70.6,"act_v":255750,"ret_v":191500},{"ym":"2026-04","tot_c":10,"act_c":8,"ret_c":2,"ef":80.0,"act_v":156600,"ret_v":34000},{"ym":"2026-05","tot_c":12,"act_c":12,"ret_c":0,"ef":100.0,"act_v":161150,"ret_v":0},{"ym":"2026-06","tot_c":36,"act_c":32,"ret_c":4,"ef":88.9,"act_v":467400,"ret_v":77800},{"ym":"2026-07","tot_c":9,"act_c":8,"ret_c":1,"ef":88.9,"act_v":133100,"ret_v":10000},{"ym":"2026-08","tot_c":27,"act_c":22,"ret_c":5,"ef":81.5,"act_v":385600,"ret_v":144000},{"ym":"2026-09","tot_c":9,"act_c":9,"ret_c":0,"ef":100.0,"act_v":137300,"ret_v":0},{"ym":"2026-10","tot_c":8,"act_c":8,"ret_c":0,"ef":100.0,"act_v":159460,"ret_v":0},{"ym":"2026-11","tot_c":1,"act_c":1,"ret_c":0,"ef":100.0,"act_v":19500,"ret_v":0}],"bog_causales":[{"name":"SIN CAUSAL","cnt":44,"val":1051000}]}};
+    let curCanal = "TOTAL";
+    let curTab = "bogota";
+
+    const fmtInt = (n) => Number(n || 0).toLocaleString("es-CO");
+    const fmtCurr = (n) => "$ " + Number(n || 0).toLocaleString("es-CO");
+    const fmtPct = (n) => Number(n || 0).toFixed(1).replace(".", ",") + "%";
+    const cmpStr = (a, b) => String(a || "").localeCompare(String(b || ""), "es", { sensitivity: "base" });
+
+    function showTip(evt, html) {
+      const t = document.getElementById("tip");
+      t.innerHTML = html;
+      t.classList.remove("hidden");
+      t.style.left = Math.min(window.innerWidth - 290, evt.clientX + 12) + "px";
+      t.style.top = Math.max(10, evt.clientY - 38) + "px";
+    }
+    function hideTip() { document.getElementById("tip").classList.add("hidden"); }
+
+    function badgeEf(p) {
+      const cls = p >= 70 ? "b-green" : (p >= 55 ? "b-amber" : "b-red");
+      return `<span class="badge ${cls}">${fmtPct(p)}</span>`;
+    }
+
+    function toggleSort(selId, descVal, ascVal, fn) {
+      const s = document.getElementById(selId);
+      const cur = s.dataset.custom || s.value;
+      const nxt = (cur === descVal) ? ascVal : descVal;
+      const opt = Array.from(s.options).find(o => o.value === nxt);
+      if (opt) { s.value = nxt; delete s.dataset.custom; } else { s.dataset.custom = nxt; }
+      fn();
+    }
+
+    function setCanal(c) {
+      curCanal = c;
+      ["TOTAL", "INDIVIDUAL", "EMPRESARIAL"].forEach(k => {
+        document.getElementById("cbtn-" + k).className = (k === c) ? "btn-canal active" : "btn-canal";
+      });
+      ["lbl-canal-1", "lbl-canal-2", "lbl-canal-3"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = c;
+      });
+      renderAll();
+    }
+
+    function setTab(t) {
+      curTab = t;
+      ["bogota", "nacional", "regionales", "comparativo"].forEach(k => {
+        document.getElementById("tab-" + k).classList.toggle("hidden", k !== t);
+        document.getElementById("tbtn-" + k).className = (k === t) ? "btn active" : "btn";
+      });
+      renderAll();
+    }
+
+    function drawLineChart(elId, title, subtitle, pts) {
+      const el = document.getElementById(elId);
+      const W = 580, H = 265, pL = 58, pR = 26, pT = 32, pB = 42;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const vals = pts.map(p => p.act_v / 1e6);
+      const minV = Math.min(...vals) * 0.90;
+      const maxV = Math.max(...vals) * 1.06;
+      const span = (maxV - minV) || 1;
+      const xp = (i) => pL + (i / Math.max(1, pts.length - 1)) * pw;
+      const yp = (v) => pT + (1 - (v - minV) / span) * ph;
+
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const v = minV + span * (1 - f);
+        const y = pT + f * ph;
+        const lbl = v >= 1000 ? "$" + (v/1000).toFixed(2).replace(".",",") + "MM" : "$" + v.toFixed(1).replace(".",",") + "M";
+        return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+                <text x="${pL-6}" y="${y+3.5}" text-anchor="end" font-size="9.5" fill="#64748b" font-family="monospace">${lbl}</text>`;
+      }).join("");
+
+      const poly = pts.map((p, i) => `${xp(i)},${yp(p.act_v/1e6)}`).join(" ");
+      const area = `${xp(0)},${H-pB} ${poly} ${xp(pts.length-1)},${H-pB}`;
+      const dots = pts.map((p, i) => {
+        const cx = xp(i), cy = yp(p.act_v/1e6);
+        const lblX = p.ym.replace("2026-", "M");
+        const vM = (p.act_v / 1e6).toFixed(1).replace(".", ",") + "M";
+        const tip = `<b>${p.ym}</b><br/>Cartera Activa: ${fmtCurr(p.act_v)} (${fmtInt(p.act_c)} contr.)<br/>Altas mes: +${fmtInt(p.altas_c)} (+${fmtCurr(p.altas_v)})<br/>Retiros mes: -${fmtInt(p.ret_c)} (-${fmtCurr(p.ret_v)})`;
+        const showVal = (i === 0 || i === pts.length - 1 || i % 2 === 0);
+        return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#2563eb" stroke="#fff" stroke-width="1.5" style="cursor:pointer" onmouseenter="showTip(evt,'${tip.replace(/'/g,"")}')" onmouseleave="hideTip()" />
+                ${showVal ? `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">$${vM}</text>` : ""}
+                <text x="${cx}" y="${H-pB+16}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${lblX}</text>`;
+      }).join("");
+
+      el.innerHTML = `<div style="font-size:12px;font-weight:800;">${title}</div><div style="font-size:10.5px;color:#64748b;margin-bottom:4px;">${subtitle}</div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">
+          ${grid}
+          <polygon points="${area}" fill="rgba(37,99,235,0.10)" />
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.8" points="${poly}" />
+          ${dots}
+        </svg>`;
+    }
+
+    function drawWaterfall(elId, title, s) {
+      const el = document.getElementById(elId);
+      const W = 580, H = 265, pL = 56, pR = 20, pT = 34, pB = 46;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const ini = s.ini_v / 1e6, v26 = s.v26_v / 1e6, rpre = s.ret_pre_v / 1e6, r26 = s.ret26_v / 1e6, act = s.act_v / 1e6;
+      const maxV = (ini + v26) * 1.12;
+      const yp = (v) => pT + (1 - v / maxV) * ph;
+      const steps = [
+        { lbl: "Inicio Ene", bot: 0, h: ini, col: "#475569", txt: "$" + ini.toFixed(1).replace(".",",") + "M", tip: `Inicio Ene: ${fmtInt(s.ini_c)} contr. | ${fmtCurr(s.ini_v)}` },
+        { lbl: "+ Ventas 26", bot: ini, h: v26, col: "#10b981", txt: "+$" + v26.toFixed(1).replace(".",",") + "M", tip: `Ventas 2026: +${fmtInt(s.v26_c)} contr. | +${fmtCurr(s.v26_v)}` },
+        { lbl: "− Ret. Ant.", bot: ini + v26 - rpre, h: rpre, col: "#ef4444", txt: "-$" + rpre.toFixed(1).replace(".",",") + "M", tip: `Retiros Base Antigua: -${fmtInt(s.ret_pre_c)} contr. | -${fmtCurr(s.ret_pre_v)}` },
+        { lbl: "− Ret. V26", bot: ini + v26 - rpre - r26, h: r26, col: "#f59e0b", txt: "-$" + r26.toFixed(1).replace(".",",") + "M", tip: `Retiros Ventas 2026: -${fmtInt(s.ret26_c)} contr. | -${fmtCurr(s.ret26_v)}` },
+        { lbl: "Actual 01-Dic", bot: 0, h: act, col: "#1d4ed8", txt: "$" + act.toFixed(1).replace(".",",") + "M", tip: `Actual 01-Dic: ${fmtInt(s.act_c)} contr. | ${fmtCurr(s.act_v)}` },
+      ];
+      const sw = pw / steps.length, bw = sw * 0.56;
+      const bars = steps.map((st, i) => {
+        const cx = pL + i * sw + sw / 2, x = cx - bw / 2;
+        const yTop = yp(st.bot + st.h), yBot = yp(st.bot), bh = Math.max(3, yBot - yTop);
+        return `<g style="cursor:pointer" onmouseenter="showTip(evt,'${st.tip}')" onmouseleave="hideTip()">
+          <rect x="${x}" y="${yTop}" width="${bw}" height="${bh}" rx="4" fill="${st.col}" />
+          <text x="${cx}" y="${yTop-6}" text-anchor="middle" font-size="10" font-weight="800" fill="${st.col}">${st.txt}</text>
+          <text x="${cx}" y="${H-pB+16}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">${st.lbl}</text>
+        </g>`;
+      }).join("");
+
+      el.innerHTML = `<div style="font-size:12px;font-weight:800;">${title}</div><div style="font-size:10.5px;color:#64748b;margin-bottom:4px;">Inicio Enero + Ventas 2026 − Retiros = Cartera Actual 01-Dic</div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">
+          <line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#475569" stroke-width="1.2" />
+          ${bars}
+        </svg>`;
+    }
+
+    function kpiCardsHTML(s, labelPrefix) {
+      return `
+        <div class="kpi"><div class="kpi-lbl">${labelPrefix} — Inicio Enero (&lt;2026)</div><div class="kpi-val">${fmtInt(s.ini_c)} contr.</div><div class="kpi-sub">Cuota: ${fmtCurr(s.ini_v)}</div></div>
+        <div class="kpi blue"><div class="kpi-lbl">Ventas 2026 y Efectividad</div><div class="kpi-val txt-blue">${fmtInt(s.v26_c)} (${fmtPct(s.ef26_c)})</div><div class="kpi-sub">Act: ${fmtInt(s.act26_c)} | Ret: ${fmtInt(s.ret26_c)}</div></div>
+        <div class="kpi green"><div class="kpi-lbl">Cartera Activa Actual (01-Dic)</div><div class="kpi-val txt-green">${fmtInt(s.act_c)} contr.</div><div class="kpi-sub">Cuota: ${fmtCurr(s.act_v)}</div></div>
+        <div class="kpi amber"><div class="kpi-lbl">Crecimiento Neto 2026</div><div class="kpi-val txt-amber">${s.crec_c>=0?"+":""}${fmtInt(s.crec_c)} (${s.crec_pct_v>=0?"+":""}${fmtPct(s.crec_pct_v)})</div><div class="kpi-sub">${s.crec_v>=0?"+":""}${fmtCurr(s.crec_v)} en cuota</div></div>
+      `;
+    }
+
+    function renderBogota() {
+      const d = DATA[curCanal];
+      const b = d.bogota;
+      document.getElementById("kpis-bogota").innerHTML = kpiCardsHTML(b, "Bogotá");
+      drawLineChart("chart-bog-line", `Línea de Crecimiento Mensual — Bogotá (${curCanal})`, "Evolución de cuota activa mes a mes desde Inicio Enero hasta Diciembre 2026", d.bog_curve);
+      drawWaterfall("chart-bog-wf", `Puente de Cartera (Waterfall) — Bogotá (${curCanal})`, b);
+
+      document.getElementById("tbody-bog-mes").innerHTML = d.bog_v26_mes.map(m => `
+        <tr>
+          <td class="grp-sep" style="font-weight:700;">${m.ym}</td>
+          <td class="text-right">${fmtInt(m.tot_c)}</td>
+          <td class="text-right txt-green">${fmtInt(m.act_c)}</td>
+          <td class="text-right txt-red">${fmtInt(m.ret_c)}</td>
+          <td class="text-center grp-sep">${badgeEf(m.ef)}</td>
+          <td class="text-right txt-green">${fmtCurr(m.act_v)}</td>
+          <td class="text-right txt-red">${fmtCurr(m.ret_v)}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td class="grp-sep">TOTAL VENTAS 2026</td>
+          <td class="text-right">${fmtInt(b.v26_c)}</td>
+          <td class="text-right">${fmtInt(b.act26_c)}</td>
+          <td class="text-right">${fmtInt(b.ret26_c)}</td>
+          <td class="text-center grp-sep">${fmtPct(b.ef26_c)}</td>
+          <td class="text-right">${fmtCurr(b.act26_v)}</td>
+          <td class="text-right">${fmtCurr(b.ret26_v)}</td>
+        </tr>
+      `;
+
+      document.getElementById("tbody-bog-cau").innerHTML = d.bog_causales.map(c => `
+        <tr>
+          <td class="grp-sep" style="font-family:inherit;white-space:normal;">${c.name}</td>
+          <td class="text-right txt-red" style="font-weight:700;">${fmtInt(c.cnt)}</td>
+          <td class="text-right">${fmtCurr(c.val)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderNacional() {
+      const d = DATA[curCanal];
+      const n = d.nacional;
+      document.getElementById("kpis-nacional").innerHTML = kpiCardsHTML(n, "Nacional");
+      drawLineChart("chart-nac-line", `Línea de Crecimiento Mensual — Nacional (${curCanal})`, "Evolución de cuota activa nacional desde Inicio Enero hasta 01-Diciembre 2026", d.nac_curve);
+      drawWaterfall("chart-nac-wf", `Puente de Cartera (Waterfall) — Nacional (${curCanal})`, n);
+
+      document.getElementById("tbody-nac-curve").innerHTML = d.nac_curve.map(p => `
+        <tr class="${p.ym === 'Inicio Ene' ? 'total-row' : ''}">
+          <td class="grp-sep" style="font-weight:700;">${p.ym}</td>
+          <td class="text-right txt-green">${fmtInt(p.altas_c)}</td>
+          <td class="text-right txt-green grp-sep">${fmtCurr(p.altas_v)}</td>
+          <td class="text-right txt-red">${fmtInt(p.ret_c)}</td>
+          <td class="text-right txt-red grp-sep">${fmtCurr(p.ret_v)}</td>
+          <td class="text-right" style="font-weight:700;">${fmtInt(p.act_c)}</td>
+          <td class="text-right txt-blue" style="font-weight:700;">${fmtCurr(p.act_v)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderRegionales() {
+      const d = DATA[curCanal];
+      const sq = (document.getElementById("reg-search").value || "").toLowerCase();
+      const sortMode = document.getElementById("reg-sort").dataset.custom || document.getElementById("reg-sort").value;
+      let rows = d.regionales.filter(r => !sq || r.name.toLowerCase().includes(sq));
+      rows.sort((a, b) => {
+        if (sortMode === "az") return cmpStr(a.name, b.name);
+        if (sortMode === "za") return cmpStr(b.name, a.name);
+        if (sortMode.endsWith("_desc")) { const k = sortMode.slice(0,-5); return (b[k]||0) - (a[k]||0); }
+        if (sortMode.endsWith("_asc")) { const k = sortMode.slice(0,-4); return (a[k]||0) - (b[k]||0); }
+        return 0;
+      });
+
+      // Gráfica vertical de crecimiento por regional
+      const el = document.getElementById("chart-reg-bars");
+      const topR = rows.slice(0, 18);
+      const W = 1080, H = 285, pL = 56, pR = 20, pT = 38, pB = 74;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const vals = topR.map(r => r.crec_v / 1e6);
+      const maxV = Math.max(...vals.map(Math.abs), 1);
+      const minV = Math.min(...vals, 0);
+      const span = (maxV - minV) || 1;
+      const yZ = pT + (maxV / span) * ph;
+      const st = pw / Math.max(1, topR.length), bw = Math.min(40, st * 0.6);
+      const bars = topR.map((r, i) => {
+        const vM = r.crec_v / 1e6, cx = pL + i * st + st / 2, x = cx - bw / 2;
+        const bh = Math.max(3, Math.abs(vM) / span * ph), y = vM >= 0 ? yZ - bh : yZ;
+        const isBog = r.name.includes("BOGOTA");
+        const col = isBog ? "#f59e0b" : (vM >= 0 ? "#10b981" : "#ef4444");
+        const tip = `<b>${r.name}</b><br/>Inicio Ene: ${fmtCurr(r.ini_v)}<br/>Actual 01-Dic: ${fmtCurr(r.act_v)}<br/>Crecimiento: ${fmtCurr(r.crec_v)} (${fmtPct(r.crec_pct_v)})<br/>Efectividad 2026: ${fmtPct(r.ef26_c)}`;
+        return `<g style="cursor:pointer" onmouseenter="showTip(evt,'${tip}')" onmouseleave="hideTip()">
+          <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${col}" />
+          <text x="${cx}" y="${vM>=0 ? y-5 : y+bh+11}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${isBog ? '#b45309' : '#0f172a'}">${vM>=0?'+':''}${vM.toFixed(1).replace('.',',')}M</text>
+          <text x="${cx}" y="${H-pB+13}" text-anchor="end" transform="rotate(-24 ${cx} ${H-pB+13})" font-size="9" font-weight="${isBog?'800':'600'}" fill="${isBog?'#b45309':'#1e293b'}">${r.name.slice(0,15)}</text>
+        </g>`;
+      }).join("");
+      el.innerHTML = `<div style="font-size:12px;font-weight:800;">Crecimiento Neto en Cuota ($M) por Regional — ${curCanal} (Bogotá resaltada en naranja)</div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"><line x1="${pL}" y1="${yZ}" x2="${W-pR}" y2="${yZ}" stroke="#475569" stroke-width="1.2" />${bars}</svg>`;
+
+      const n = d.nacional;
+      document.getElementById("tbody-regionales").innerHTML = rows.map(r => `
+        <tr class="${r.name.includes('BOGOTA') ? 'bog-row' : ''}">
+          <td class="grp-sep" style="font-family:inherit;font-weight:700;">${r.name}</td>
+          <td class="text-right">${fmtInt(r.ini_c)}</td>
+          <td class="text-right grp-sep">${fmtCurr(r.ini_v)}</td>
+          <td class="text-right">${fmtInt(r.v26_c)}</td>
+          <td class="text-right txt-green">${fmtInt(r.act26_c)}</td>
+          <td class="text-right txt-red">${fmtInt(r.ret26_c)}</td>
+          <td class="text-center grp-sep">${badgeEf(r.ef26_c)}</td>
+          <td class="text-right" style="font-weight:700;">${fmtInt(r.act_c)}</td>
+          <td class="text-right grp-sep" style="font-weight:700;">${fmtCurr(r.act_v)}</td>
+          <td class="text-right ${r.crec_c>=0?'txt-green':'txt-red'}" style="font-weight:700;">${r.crec_c>=0?'+':''}${fmtInt(r.crec_c)}</td>
+          <td class="text-right ${r.crec_v>=0?'txt-green':'txt-red'}" style="font-weight:700;">${r.crec_v>=0?'+':''}${fmtCurr(r.crec_v)}</td>
+          <td class="text-center ${r.crec_pct_v>=0?'txt-green':'txt-red'}" style="font-weight:700;">${r.crec_pct_v>=0?'+':''}${fmtPct(r.crec_pct_v)}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td class="grp-sep">TOTAL (${curCanal})</td>
+          <td class="text-right">${fmtInt(n.ini_c)}</td>
+          <td class="text-right grp-sep">${fmtCurr(n.ini_v)}</td>
+          <td class="text-right">${fmtInt(n.v26_c)}</td>
+          <td class="text-right">${fmtInt(n.act26_c)}</td>
+          <td class="text-right">${fmtInt(n.ret26_c)}</td>
+          <td class="text-center grp-sep">${fmtPct(n.ef26_c)}</td>
+          <td class="text-right">${fmtInt(n.act_c)}</td>
+          <td class="text-right grp-sep">${fmtCurr(n.act_v)}</td>
+          <td class="text-right">${n.crec_c>=0?'+':''}${fmtInt(n.crec_c)}</td>
+          <td class="text-right">${n.crec_v>=0?'+':''}${fmtCurr(n.crec_v)}</td>
+          <td class="text-center">${n.crec_pct_v>=0?'+':''}${fmtPct(n.crec_pct_v)}</td>
+        </tr>
+      `;
+    }
+
+    function renderComparativo() {
+      const rows = [
+        ["NACIONAL — TOTAL", DATA.TOTAL.nacional, true],
+        ["NACIONAL — INDIVIDUAL", DATA.INDIVIDUAL.nacional, false],
+        ["NACIONAL — EMPRESARIAL", DATA.EMPRESARIAL.nacional, false],
+        ["BOGOTÁ — TOTAL", DATA.TOTAL.bogota, true],
+        ["BOGOTÁ — INDIVIDUAL", DATA.INDIVIDUAL.bogota, false],
+        ["BOGOTÁ — EMPRESARIAL", DATA.EMPRESARIAL.bogota, false],
+      ];
+      document.getElementById("tbody-comparativo").innerHTML = rows.map(([lbl, s, isTot]) => `
+        <tr class="${isTot ? 'total-row' : ''}">
+          <td class="grp-sep" style="font-family:inherit;font-weight:700;">${lbl}</td>
+          <td class="text-right">${fmtInt(s.ini_c)}</td>
+          <td class="text-right grp-sep">${fmtCurr(s.ini_v)}</td>
+          <td class="text-right">${fmtInt(s.v26_c)}</td>
+          <td class="text-right txt-green">${fmtInt(s.act26_c)}</td>
+          <td class="text-right txt-red">${fmtInt(s.ret26_c)}</td>
+          <td class="text-center grp-sep">${badgeEf(s.ef26_c)}</td>
+          <td class="text-right">${fmtInt(s.act_c)}</td>
+          <td class="text-right grp-sep">${fmtCurr(s.act_v)}</td>
+          <td class="text-right txt-green">${s.crec_c>=0?'+':''}${fmtInt(s.crec_c)}</td>
+          <td class="text-right txt-green">${s.crec_v>=0?'+':''}${fmtCurr(s.crec_v)}</td>
+          <td class="text-center txt-green">${s.crec_pct_v>=0?'+':''}${fmtPct(s.crec_pct_v)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAll() {
+      if (curTab === "bogota") renderBogota();
+      else if (curTab === "nacional") renderNacional();
+      else if (curTab === "regionales") renderRegionales();
+      else renderComparativo();
+    }
+
+    renderBogota();
+  </script>
+</body>
+</html>
