@@ -85,6 +85,7 @@
       <button onclick="setTab('historico')" id="tbtn-historico" class="btn">💰 2. Efectividad y Recaudo Bogotá (2026)</button>
       <button onclick="setTab('bogota')" id="tbtn-bogota" class="btn">📍 3. Comportamiento Ventas, Tipo Vendedor y Cobrador (Bogotá)</button>
       <button onclick="setTab('gestion')" id="tbtn-gestion" class="btn">🎯 4. Periodo de Retiro Bogotá (GESTIÓN)</button>
+      <button onclick="setTab('atrasoph')" id="tbtn-atrasoph" class="btn">📅 5. Grupo Atraso y Pago Hasta 2027+ (Bogotá)</button>
       <button onclick="setTab('nacional')" id="tbtn-nacional" style="display:none" class="btn">📈 Línea de Crecimiento Nacional (Ene → Dic)</button>
       <button onclick="setTab('regionales')" id="tbtn-regionales" style="display:none" class="btn">🗺️ Ranking de Regionales (20)</button>
       <button onclick="setTab('comparativo')" id="tbtn-comparativo" style="display:none" class="btn">⚖️ Individual vs. Empresarial</button>
@@ -192,41 +193,6 @@
         </div>
       </div>
 
-      <!-- 5. ESTADO DE CARTERA: GRUPO ATRASO Y PAGOHASTA 2027+ -->
-      <div class="grid-2">
-        <div class="tbl-wrap">
-          <table class="tbl-compact">
-            <thead>
-              <tr class="grp-hdr">
-                <th colspan="4" style="background:#fef3c7;color:#78350f;" id="th-ga-title">📊 ESTADO DE CARTERA POR GRUPO ATRASO (BOGOTÁ)</th>
-              </tr>
-              <tr class="col-hdr">
-                <th class="text-left grp-sep">Grupo Atraso</th>
-                <th class="text-right">Contratos</th>
-                <th class="text-center">% Part.</th>
-                <th class="text-right">Cuota Activa ($)</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-bog-ga" class="mono"></tbody>
-          </table>
-        </div>
-        <div class="tbl-wrap">
-          <table class="tbl-compact">
-            <thead>
-              <tr class="grp-hdr">
-                <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" id="th-ph-title">📅 CONTRATOS POR AÑO PAGOHASTA (2027 EN ADELANTE)</th>
-              </tr>
-              <tr class="col-hdr">
-                <th class="text-left grp-sep">Año Pago Hasta</th>
-                <th class="text-right">Contratos</th>
-                <th class="text-center">% Part.</th>
-                <th class="text-right">Cuota Activa ($)</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-bog-ph" class="mono"></tbody>
-          </table>
-        </div>
-      </div>
 
       <!-- 6. DETALLE DINÁMICO DE ASESORES O COBRADORES -->
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:4px;">
@@ -268,6 +234,56 @@
           </thead>
           <tbody id="tbody-cobase" class="mono"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: GRUPO ATRASO Y PAGOHASTA 2027+ (BOGOTÁ) -->
+    <section id="tab-atrasoph" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Estado de Cartera Bogotá — Grupo Atraso y Contratos que Pagan en 2027+ (PAGOHASTA)</h2>
+          <p style="font-size:11px;color:#64748b;">Cartera Activa Individual Bogotá al 01-Dic-2026 | Distribución por altura de mora y año límite de pago</p>
+        </div>
+        <div class="btn-grp">
+          <select id="ap-filter" onchange="renderAtrasoPh()" class="ctrl ctrl-sort">
+            <option value="ALL" selected>🏢 Toda Regional BOGOTÁ</option>
+          </select>
+        </div>
+      </div>
+      <div id="kpis-atrasoph" class="kpis"></div>
+      <div class="grid-2">
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th colspan="4" style="background:#fef3c7;color:#78350f;" id="th-ga-title">📊 ESTADO DE CARTERA POR GRUPO ATRASO (BOGOTÁ)</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Grupo Atraso</th>
+                <th class="text-right">Contratos</th>
+                <th class="text-center">% Part.</th>
+                <th class="text-right">Cuota Activa ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-ga" class="mono"></tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" id="th-ph-title">📅 CONTRATOS POR AÑO PAGOHASTA (2027 EN ADELANTE)</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Año Pago Hasta</th>
+                <th class="text-right">Contratos</th>
+                <th class="text-center">% Part.</th>
+                <th class="text-right">Cuota Activa ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-ph" class="mono"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -594,7 +610,7 @@
 
     function setTab(t) {
       curTab = t;
-      ["bog2326", "historico", "bogota", "gestion", "nacional", "regionales", "comparativo"].forEach(k => {
+      ["bog2326", "historico", "bogota", "gestion", "atrasoph", "nacional", "regionales", "comparativo"].forEach(k => {
         document.getElementById("tab-" + k).classList.toggle("hidden", k !== t);
         document.getElementById("tbtn-" + k).className = (k === t) ? "btn active" : "btn";
       });
@@ -1248,75 +1264,6 @@
           </tr>`).join("")
         : `<tr><td colspan="3" class="text-center" style="color:#64748b;padding:10px;">Sin retiros para esta selección.</td></tr>`;
 
-      // Grupo Atraso integrado
-      document.getElementById("th-ga-title").textContent = `📊 ESTADO DE CARTERA POR GRUPO ATRASO — ${filterLabel.toUpperCase()}`;
-      const gaOrder = ["ADELANTADO","ANTICIPADO DE -10 A 0","ATRASO DE 1 A 10","ATRASO DE 11 A 25","ATRASO DE 26 A 50","ATRASO DE 51 A 60","ATRASO DE 61 A 90","ATRASO MAYOR A 90"];
-      const gaKeys = Object.keys(gaMap).sort((a,b) => {
-        const ia = gaOrder.indexOf(a), ib = gaOrder.indexOf(b);
-        if (ia !== -1 && ib !== -1) return ia - ib;
-        if (ia !== -1) return -1;
-        if (ib !== -1) return 1;
-        return (gaMap[b][0] - gaMap[a][0]);
-      });
-      const gaTotC = gaKeys.reduce((s,k) => s + gaMap[k][0], 0);
-      const gaTotV = gaKeys.reduce((s,k) => s + gaMap[k][1], 0);
-      const alDiaC = (gaMap["ADELANTADO"]?.[0]||0) + (gaMap["ANTICIPADO DE -10 A 0"]?.[0]||0);
-      const alDiaV = (gaMap["ADELANTADO"]?.[1]||0) + (gaMap["ANTICIPADO DE -10 A 0"]?.[1]||0);
-      document.getElementById("tbody-bog-ga").innerHTML = gaKeys.map(k => {
-        const [c, v] = gaMap[k];
-        const pct = gaTotC ? (c / gaTotC * 100) : 0;
-        const cls = (k.startsWith("ADELANTADO") || k.startsWith("ANTICIPADO")) ? "txt-green" : (k.includes("61") || k.includes("MAYOR") ? "txt-red" : "txt-amber");
-        return `<tr>
-          <td class="grp-sep ${cls}" style="font-family:inherit;font-weight:700;">${k}</td>
-          <td class="text-right" style="font-weight:700;">${fmtInt(c)}</td>
-          <td class="text-center">${fmtPct(pct)}</td>
-          <td class="text-right">${fmtCurr(v)}</td>
-        </tr>`;
-      }).join("") + `
-      <tr style="background:#ecfdf5;font-weight:700;">
-        <td class="grp-sep txt-green">SUBTOTAL AL DÍA / ADELANTADO</td>
-        <td class="text-right txt-green">${fmtInt(alDiaC)}</td>
-        <td class="text-center txt-green">${fmtPct(gaTotC ? alDiaC/gaTotC*100 : 0)}</td>
-        <td class="text-right txt-green">${fmtCurr(alDiaV)}</td>
-      </tr>
-      <tr class="total-row">
-        <td class="grp-sep">TOTAL CARTERA ACTIVA</td>
-        <td class="text-right">${fmtInt(gaTotC)}</td>
-        <td class="text-center">100,0%</td>
-        <td class="text-right">${fmtCurr(gaTotV)}</td>
-      </tr>`;
-
-      // PagoHasta 2027+ integrado
-      document.getElementById("th-ph-title").textContent = `📅 CONTRATOS POR AÑO PAGOHASTA (2027+) — ${filterLabel.toUpperCase()}`;
-      const phKeys = Object.keys(phMap).sort();
-      const phTotC = phKeys.reduce((s,k) => s + phMap[k][0], 0);
-      const phTotV = phKeys.reduce((s,k) => s + phMap[k][1], 0);
-      const p27C = phKeys.filter(k => /^\d{4}$/.test(k) && Number(k) >= 2027).reduce((s,k) => s + phMap[k][0], 0);
-      const p27V = phKeys.filter(k => /^\d{4}$/.test(k) && Number(k) >= 2027).reduce((s,k) => s + phMap[k][1], 0);
-      document.getElementById("tbody-bog-ph").innerHTML = phKeys.map(k => {
-        const [c, v] = phMap[k];
-        const pct = phTotC ? (c / phTotC * 100) : 0;
-        const is27 = /^\d{4}$/.test(k) && Number(k) >= 2027;
-        return `<tr style="${is27 ? 'background:#eff6ff;' : ''}">
-          <td class="grp-sep ${is27?'txt-blue':''}" style="font-weight:700;">${k}${is27?' ✅':''}</td>
-          <td class="text-right" style="font-weight:700;">${fmtInt(c)}</td>
-          <td class="text-center">${fmtPct(pct)}</td>
-          <td class="text-right">${fmtCurr(v)}</td>
-        </tr>`;
-      }).join("") + `
-      <tr style="background:#dbeafe;font-weight:800;">
-        <td class="grp-sep txt-blue">PAGAN EN 2027 EN ADELANTE</td>
-        <td class="text-right txt-blue">${fmtInt(p27C)}</td>
-        <td class="text-center txt-blue">${fmtPct(phTotC ? p27C/phTotC*100 : 0)}</td>
-        <td class="text-right txt-blue">${fmtCurr(p27V)}</td>
-      </tr>
-      <tr class="total-row">
-        <td class="grp-sep">TOTAL CARTERA ACTIVA</td>
-        <td class="text-right">${fmtInt(phTotC)}</td>
-        <td class="text-center">100,0%</td>
-        <td class="text-right">${fmtCurr(phTotV)}</td>
-      </tr>`;
-
       // Tabla de detalle inferior agrupada (Asesores o Cobradores)
       const grpEfMap = {};
       grpList.forEach(g => { grpEfMap[g.name] = g.ef26_c; });
@@ -1389,12 +1336,134 @@
       }).join("");
     }
 
+    function renderAtrasoPh() {
+      const selEl = document.getElementById("ap-filter");
+      if (selEl && selEl.options.length <= 1) {
+        (COBRADOR_ASESOR_DATA.TIPOVEND || []).forEach(g => {
+          const opt = document.createElement("option");
+          opt.value = "TV:" + g.name;
+          opt.textContent = "👤 Tipo Vendedor: " + g.name;
+          selEl.appendChild(opt);
+        });
+        (COBRADOR_ASESOR_DATA.TIPO_SEG || []).forEach(g => {
+          const opt = document.createElement("option");
+          opt.value = "TS:" + g.name;
+          opt.textContent = "💼 Tipo Cobrador: " + g.name;
+          selEl.appendChild(opt);
+        });
+      }
+      const fval = selEl ? selEl.value : "ALL";
+      let srcObjs, filterLabel;
+      if (fval.startsWith("TV:")) {
+        const nm = fval.slice(3);
+        srcObjs = (COBRADOR_ASESOR_DATA.TIPOVEND || []).filter(g => g.name === nm);
+        filterLabel = nm;
+      } else if (fval.startsWith("TS:")) {
+        const nm = fval.slice(3);
+        srcObjs = (COBRADOR_ASESOR_DATA.TIPO_SEG || []).filter(g => g.name === nm);
+        filterLabel = nm;
+      } else {
+        srcObjs = COBRADOR_ASESOR_DATA.TIPOVEND || [];
+        filterLabel = "Bogotá (Todos)";
+      }
+
+      const gaMap = {}, phMap = {};
+      srcObjs.forEach(o => {
+        Object.entries(o.ga || {}).forEach(([k, v]) => {
+          if (!gaMap[k]) gaMap[k] = [0,0];
+          gaMap[k][0] += v[0]; gaMap[k][1] += v[1];
+        });
+        Object.entries(o.ph || {}).forEach(([k, v]) => {
+          if (!phMap[k]) phMap[k] = [0,0];
+          phMap[k][0] += v[0]; phMap[k][1] += v[1];
+        });
+      });
+
+      document.getElementById("th-ga-title").textContent = `📊 ESTADO DE CARTERA POR GRUPO ATRASO — ${filterLabel.toUpperCase()}`;
+      const gaOrder = ["ADELANTADO","ANTICIPADO DE -10 A 0","ATRASO DE 1 A 10","ATRASO DE 11 A 25","ATRASO DE 26 A 50","ATRASO DE 51 A 60","ATRASO DE 61 A 90","ATRASO MAYOR A 90"];
+      const gaKeys = Object.keys(gaMap).sort((a,b) => {
+        const ia = gaOrder.indexOf(a), ib = gaOrder.indexOf(b);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return (gaMap[b][0] - gaMap[a][0]);
+      });
+      const gaTotC = gaKeys.reduce((s,k) => s + gaMap[k][0], 0);
+      const gaTotV = gaKeys.reduce((s,k) => s + gaMap[k][1], 0);
+      const alDiaC = (gaMap["ADELANTADO"]?.[0]||0) + (gaMap["ANTICIPADO DE -10 A 0"]?.[0]||0);
+      const alDiaV = (gaMap["ADELANTADO"]?.[1]||0) + (gaMap["ANTICIPADO DE -10 A 0"]?.[1]||0);
+      const atrC = gaTotC - alDiaC, atrV = gaTotV - alDiaV;
+
+      document.getElementById("tbody-bog-ga").innerHTML = gaKeys.map(k => {
+        const [c, v] = gaMap[k];
+        const pct = gaTotC ? (c / gaTotC * 100) : 0;
+        const cls = (k.startsWith("ADELANTADO") || k.startsWith("ANTICIPADO")) ? "txt-green" : (k.includes("61") || k.includes("MAYOR") ? "txt-red" : "txt-amber");
+        return `<tr>
+          <td class="grp-sep ${cls}" style="font-family:inherit;font-weight:700;">${k}</td>
+          <td class="text-right" style="font-weight:700;">${fmtInt(c)}</td>
+          <td class="text-center">${fmtPct(pct)}</td>
+          <td class="text-right">${fmtCurr(v)}</td>
+        </tr>`;
+      }).join("") + `
+      <tr style="background:#ecfdf5;font-weight:700;">
+        <td class="grp-sep txt-green">SUBTOTAL AL DÍA / ADELANTADO</td>
+        <td class="text-right txt-green">${fmtInt(alDiaC)}</td>
+        <td class="text-center txt-green">${fmtPct(gaTotC ? alDiaC/gaTotC*100 : 0)}</td>
+        <td class="text-right txt-green">${fmtCurr(alDiaV)}</td>
+      </tr>
+      <tr class="total-row">
+        <td class="grp-sep">TOTAL CARTERA ACTIVA</td>
+        <td class="text-right">${fmtInt(gaTotC)}</td>
+        <td class="text-center">100,0%</td>
+        <td class="text-right">${fmtCurr(gaTotV)}</td>
+      </tr>`;
+
+      document.getElementById("th-ph-title").textContent = `📅 CONTRATOS POR AÑO PAGOHASTA (2027+) — ${filterLabel.toUpperCase()}`;
+      const phKeys = Object.keys(phMap).sort();
+      const phTotC = phKeys.reduce((s,k) => s + phMap[k][0], 0);
+      const phTotV = phKeys.reduce((s,k) => s + phMap[k][1], 0);
+      const p27C = phKeys.filter(k => /^\d{4}$/.test(k) && Number(k) >= 2027).reduce((s,k) => s + phMap[k][0], 0);
+      const p27V = phKeys.filter(k => /^\d{4}$/.test(k) && Number(k) >= 2027).reduce((s,k) => s + phMap[k][1], 0);
+
+      document.getElementById("kpis-atrasoph").innerHTML = `
+        <div class="kpi"><div class="kpi-lbl">Cartera Activa (${filterLabel})</div><div class="kpi-val">${fmtInt(gaTotC)} contr.</div><div class="kpi-sub">Cuota: ${fmtCurr(gaTotV)}</div></div>
+        <div class="kpi green"><div class="kpi-lbl">Al Día / Adelantados</div><div class="kpi-val txt-green">${fmtInt(alDiaC)} (${fmtPct(gaTotC ? alDiaC/gaTotC*100 : 0)})</div><div class="kpi-sub">Cuota: ${fmtCurr(alDiaV)}</div></div>
+        <div class="kpi amber"><div class="kpi-lbl">En Atraso (1+ días)</div><div class="kpi-val txt-amber">${fmtInt(atrC)} (${fmtPct(gaTotC ? atrC/gaTotC*100 : 0)})</div><div class="kpi-sub">Cuota: ${fmtCurr(atrV)}</div></div>
+        <div class="kpi blue"><div class="kpi-lbl">Pagan 2027 en Adelante</div><div class="kpi-val txt-blue">${fmtInt(p27C)} (${fmtPct(phTotC ? p27C/phTotC*100 : 0)})</div><div class="kpi-sub">Cuota: ${fmtCurr(p27V)}</div></div>
+      `;
+
+      document.getElementById("tbody-bog-ph").innerHTML = phKeys.map(k => {
+        const [c, v] = phMap[k];
+        const pct = phTotC ? (c / phTotC * 100) : 0;
+        const is27 = /^\d{4}$/.test(k) && Number(k) >= 2027;
+        return `<tr style="${is27 ? 'background:#eff6ff;' : ''}">
+          <td class="grp-sep ${is27?'txt-blue':''}" style="font-weight:700;">${k}${is27?' ✅':''}</td>
+          <td class="text-right" style="font-weight:700;">${fmtInt(c)}</td>
+          <td class="text-center">${fmtPct(pct)}</td>
+          <td class="text-right">${fmtCurr(v)}</td>
+        </tr>`;
+      }).join("") + `
+      <tr style="background:#dbeafe;font-weight:800;">
+        <td class="grp-sep txt-blue">PAGAN EN 2027 EN ADELANTE</td>
+        <td class="text-right txt-blue">${fmtInt(p27C)}</td>
+        <td class="text-center txt-blue">${fmtPct(phTotC ? p27C/phTotC*100 : 0)}</td>
+        <td class="text-right txt-blue">${fmtCurr(p27V)}</td>
+      </tr>
+      <tr class="total-row">
+        <td class="grp-sep">TOTAL CARTERA ACTIVA</td>
+        <td class="text-right">${fmtInt(phTotC)}</td>
+        <td class="text-center">100,0%</td>
+        <td class="text-right">${fmtCurr(phTotV)}</td>
+      </tr>`;
+    }
+
     function renderAll() {
       if (curTab === "bogota") { renderBogota(); renderCobAse(); }
       else if (curTab === "nacional") renderNacional();
       else if (curTab === "regionales") renderRegionales();
       else if (curTab === "historico") renderHistorico();
       else if (curTab === "gestion") renderGestion();
+      else if (curTab === "atrasoph") renderAtrasoPh();
       else if (curTab === "bog2326") renderBog2326();
       else renderComparativo();
     }
