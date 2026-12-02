@@ -92,58 +92,6 @@
 
     <!-- TAB 1: FOCO BOGOTÁ -->
     <section id="tab-bogota" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
-      <div class="toolbar">
-        <div>
-          <h2 style="font-size:15px;font-weight:800;">Comportamiento Ventas Bogotá 2026 — Cómo Iniciamos en Enero, Comportamiento Mes a Mes y Línea de Crecimiento (<span id="lbl-canal-1">INDIVIDUAL</span>)</h2>
-          <p style="font-size:11px;color:#64748b;">Cartera Individual — Reconstrucción Inicio Enero (<2026) vs. Ventas y Retiros 2026</p>
-        </div>
-      </div>
-      <div id="kpis-bogota" class="kpis"></div>
-      <div class="grid-2">
-        <div id="chart-bog-line" class="chart-box"></div>
-        <div id="chart-bog-wf" class="chart-box"></div>
-      </div>
-      <div class="grid-2">
-        <div class="tbl-wrap">
-          <table class="tbl-compact">
-            <thead>
-              <tr class="grp-hdr">
-                <th style="background:#e2e8f0;" class="grp-sep">1. MES INICIO VIG.</th>
-                <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">2. VENTAS 2026 EN BOGOTÁ</th>
-                <th colspan="2" style="background:#d1fae5;color:#064e3b;">3. CUOTA ($)</th>
-              </tr>
-              <tr class="col-hdr">
-                <th class="text-left grp-sep">Mes 2026</th>
-                <th class="text-right">Ventas</th>
-                <th class="text-right">Activas</th>
-                <th class="text-right">Retiros</th>
-                <th class="text-center grp-sep">% Efect.</th>
-                <th class="text-right">Cuota Activa ($)</th>
-                <th class="text-right">Cuota Retirada ($)</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-bog-mes" class="mono"></tbody>
-          </table>
-        </div>
-        <div class="tbl-wrap">
-          <table class="tbl-compact">
-            <thead>
-              <tr class="grp-hdr">
-                <th style="background:#fee2e2;color:#991b1b;" class="grp-sep">CAUSALES DE RETIRO EN BOGOTÁ (2026)</th>
-                <th colspan="2" style="background:#f1f5f9;">IMPACTO</th>
-              </tr>
-              <tr class="col-hdr">
-                <th class="text-left grp-sep">Causal / Motivo</th>
-                <th class="text-right">Contratos</th>
-                <th class="text-right">Cuota ($)</th>
-              </tr>
-            </thead>
-            <tbody id="tbody-bog-cau" class="mono"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <hr style="border:0;border-top:2px dashed #cbd5e1;margin:8px 0;" />
 
       <div class="toolbar">
         <div>
@@ -198,6 +146,7 @@
       </div>
 
       <!-- BLOQUE INTERMEDIO: COMPORTAMIENTO MES A MES DINÁMICO -->
+      <div id="ca-mes-wrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:4px;">
         <div style="font-size:12.5px;font-weight:800;color:#0f172a;" id="lbl-ca-mes-title">📅 Comportamiento Ventas Mes a Mes 2026 — Todos</div>
         <span style="font-size:11px;color:#64748b;" id="lbl-ca-mes-sub">Se actualiza automáticamente al seleccionar un Tipo de Vendedor, Tipo de Cobrador o buscar un nombre</span>
@@ -224,6 +173,7 @@
         </table>
       </div>
 
+      </div>
       <!-- BLOQUE INFERIOR: DETALLE DINÁMICO DE COBRADORES O ASESORES -->
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:4px;">
         <div style="font-size:12.5px;font-weight:800;color:#0f172a;" id="lbl-ca-detail-title">Detalle de Cobradores — Todos</div>
@@ -259,6 +209,57 @@
         </table>
       </div>
     
+      <hr style="border:0;border-top:2px dashed #cbd5e1;margin:8px 0;" />
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Comportamiento Ventas Bogotá 2026 — Cómo Iniciamos en Enero, Comportamiento Mes a Mes y Línea de Crecimiento (<span id="lbl-canal-1">INDIVIDUAL</span>)</h2>
+          <p style="font-size:11px;color:#64748b;">Cartera Individual — Reconstrucción Inicio Enero (<2026) vs. Ventas y Retiros 2026</p>
+        </div>
+      </div>
+      <div id="kpis-bogota" class="kpis"></div>
+      <div class="grid-2">
+        <div id="chart-bog-line" class="chart-box"></div>
+        <div id="chart-bog-wf" class="chart-box"></div>
+      </div>
+      <div class="grid-2">
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th style="background:#e2e8f0;" class="grp-sep">1. MES INICIO VIG.</th>
+                <th colspan="4" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">2. VENTAS 2026 EN BOGOTÁ</th>
+                <th colspan="2" style="background:#d1fae5;color:#064e3b;">3. CUOTA ($)</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Mes 2026</th>
+                <th class="text-right">Ventas</th>
+                <th class="text-right">Activas</th>
+                <th class="text-right">Retiros</th>
+                <th class="text-center grp-sep">% Efect.</th>
+                <th class="text-right">Cuota Activa ($)</th>
+                <th class="text-right">Cuota Retirada ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-mes" class="mono"></tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl-compact">
+            <thead>
+              <tr class="grp-hdr">
+                <th style="background:#fee2e2;color:#991b1b;" class="grp-sep">CAUSALES DE RETIRO EN BOGOTÁ (2026)</th>
+                <th colspan="2" style="background:#f1f5f9;">IMPACTO</th>
+              </tr>
+              <tr class="col-hdr">
+                <th class="text-left grp-sep">Causal / Motivo</th>
+                <th class="text-right">Contratos</th>
+                <th class="text-right">Cuota ($)</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-bog-cau" class="mono"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: LÍNEA DE CRECIMIENTO NACIONAL -->
@@ -1189,6 +1190,8 @@
           });
         });
       }
+      const showMes = (curCaGroupFilter !== "ALL" || sq !== "");
+      document.getElementById("ca-mes-wrap").classList.toggle("hidden", !showMes);
       const mesKeys = Object.keys(mesMap).sort();
       const mesLabel = sq
         ? `Filtro "${document.getElementById("ca-search").value}"`
