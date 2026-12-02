@@ -65,7 +65,7 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="pill">Comité de Planeación y Cartera</span>
         <div>
-          <h1 style="font-size:17px;font-weight:800;">Cartera Individual 2026: Inicio Enero → Cierre 01-Dic (Foco Bogotá)</h1>
+          <h1 style="font-size:17px;font-weight:800;">Regional BOGOTÁ — Cartera Individual 2026, Efectividad, Retiros y Crecimiento 2023–2026</h1>
           <p style="font-size:11px;color:#64748b;">Filtro Estatus: Aprobado, Sc, Ncp, Recuperado, Renovado o en Blanco | Inicio Enero, Crecimiento y Efectividad Bogotá</p>
         </div>
       </div>
@@ -82,10 +82,11 @@
 
     <nav class="btn-grp">
       <button onclick="setTab('bogota')" id="tbtn-bogota" class="btn active">📍 1. Foco Regional BOGOTÁ</button>
-      <button onclick="setTab('nacional')" id="tbtn-nacional" class="btn">📈 2. Línea de Crecimiento Nacional (Ene → Dic)</button>
-      <button onclick="setTab('regionales')" id="tbtn-regionales" class="btn">🗺️ 3. Ranking de Regionales (20)</button>
-            <button onclick="setTab('historico')" id="tbtn-historico" class="btn">💰 4. Efectividad y Recaudo Bogotá (Histórico)</button>
-            <button onclick="setTab('gestion')" id="tbtn-gestion" class="btn">🎯 5. Periodo de Retiro (GESTIÓN)</button>
+      <button onclick="setTab('nacional')" id="tbtn-nacional" style="display:none" class="btn">📈 2. Línea de Crecimiento Nacional (Ene → Dic)</button>
+      <button onclick="setTab('regionales')" id="tbtn-regionales" style="display:none" class="btn">🗺️ 3. Ranking de Regionales (20)</button>
+            <button onclick="setTab('historico')" id="tbtn-historico" class="btn">💰 2. Efectividad y Recaudo Bogotá (2026)</button>
+            <button onclick="setTab('gestion')" id="tbtn-gestion" class="btn">🎯 3. Periodo de Retiro Bogotá (GESTIÓN)</button>
+            <button onclick="setTab('bog2326')" id="tbtn-bog2326" class="btn">📊 4. Crecimiento Bogotá (2023–2026)</button>
       <button onclick="setTab('comparativo')" id="tbtn-comparativo" style="display:none" class="btn">⚖️ 4. Individual vs. Empresarial</button>
     </nav>
 
@@ -292,7 +293,7 @@
         <div class="btn-grp">
           <select id="gest-scope" onchange="renderGestion()" class="ctrl ctrl-sort">
             <option value="BOGOTA" selected>📍 Regional BOGOTÁ</option>
-            <option value="NACIONAL">🇨🇴 Consolidado NACIONAL</option>
+            
           </select>
           <select id="gest-cohort" onchange="renderGestion()" class="ctrl">
             <option value="V26" selected>🆕 Ventas 2026 (Inicio Vig. 2026)</option>
@@ -327,6 +328,53 @@
             </tr>
           </thead>
           <tbody id="tbody-gestion" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <!-- TAB 6: CRECIMIENTO RECAUDO BOGOTÁ 2023-2026 -->
+    <section id="tab-bog2326" class="card hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:15px;font-weight:800;">Crecimiento Anual y Mensual de Recaudo — Regional BOGOTÁ (2023–2026)</h2>
+          <p style="font-size:11px;color:#64748b;">Fuente: BOGOTÁ ANALISIS.ods (Hoja2) | Comparativo mensual 2023 vs. 2024 vs. 2025 vs. 2026</p>
+        </div>
+      </div>
+      <div id="kpis-bog2326" class="kpis"></div>
+      <div class="grid-2">
+        <div id="chart-2326-lines" class="chart-box"></div>
+        <div id="chart-2326-bars" class="chart-box"></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl-compact">
+          <thead>
+            <tr class="grp-hdr">
+              <th style="background:#e2e8f0;" class="grp-sep">1. AÑO</th>
+              <th style="background:#f1f5f9;" class="grp-sep">PRESUPUESTO</th>
+              <th colspan="12" style="background:#dbeafe;color:#1e3a8a;" class="grp-sep">2. RECAUDO MENSUAL BOGOTÁ ($)</th>
+              <th colspan="2" style="background:#d1fae5;color:#064e3b;">3. TOTAL ANUAL</th>
+            </tr>
+            <tr class="col-hdr">
+              <th class="text-left grp-sep">Año</th>
+              <th class="text-right grp-sep">Presupuesto ($)</th>
+              <th class="text-right">Ene</th>
+              <th class="text-right">Feb</th>
+              <th class="text-right">Mar</th>
+              <th class="text-right">Abr</th>
+              <th class="text-right">May</th>
+              <th class="text-right">Jun</th>
+              <th class="text-right">Jul</th>
+              <th class="text-right">Ago</th>
+              <th class="text-right">Sep</th>
+              <th class="text-right">Oct</th>
+              <th class="text-right">Nov</th>
+              <th class="text-right grp-sep">Dic</th>
+              <th class="text-right">Total ($)</th>
+              <th class="text-center">% Cumpl.</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-bog2326" class="mono"></tbody>
         </table>
       </div>
     </section>
@@ -419,7 +467,7 @@
 
     function setTab(t) {
       curTab = t;
-      ["bogota", "nacional", "regionales", "historico", "gestion", "comparativo"].forEach(k => {
+      ["bogota", "nacional", "regionales", "historico", "gestion", "bog2326", "comparativo"].forEach(k => {
         document.getElementById("tab-" + k).classList.toggle("hidden", k !== t);
         document.getElementById("tbtn-" + k).className = (k === t) ? "btn active" : "btn";
       });
@@ -827,12 +875,102 @@
       `;
     }
 
+
+    const BOG_2326_DATA = {"months_lbl":["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],"years":[{"year":"2023","ppto":383000000,"months":[26745870,29943111,31422439,26082546,29026800,30981844,37961062,38371841,39957303,38980094,34353492,41631803],"total":405458205,"pct":105.9},{"year":"2024","ppto":834260000,"months":[51382629,49450287,42737125,44598060,40419541,41877341,49500035,43642467,41744987,38726819,40449170,41562110],"total":526090571,"pct":63.1},{"year":"2025","ppto":896000000,"months":[50238470,44802520,45543000,43333527,46386338,43674880,52903525,47095695,48559985,52082545,45705645,51642325],"total":571968455,"pct":63.8},{"year":"2026","ppto":700000000,"months":[61317065,54656473,60150230,55680703,55573800,53682927,63895404,60631098,65297060,59156560,56137855,65000000],"total":711179175,"pct":101.6}],"crec_ppto":{"val":317000000,"pct":82.8},"crec_months":[{"mes":"Enero","val":34571195,"pct":129.3},{"mes":"Febrero","val":24713362,"pct":82.5},{"mes":"Marzo","val":28727791,"pct":91.4},{"mes":"Abril","val":29598157,"pct":113.5},{"mes":"Mayo","val":26547000,"pct":91.5},{"mes":"Junio","val":22701083,"pct":73.3},{"mes":"Julio","val":25934342,"pct":68.3},{"mes":"Agosto","val":22259257,"pct":58.0},{"mes":"Septiembre","val":25339757,"pct":63.4},{"mes":"Octubre","val":20176466,"pct":51.8},{"mes":"Noviembre","val":21784363,"pct":63.4},{"mes":"Diciembre","val":23368197,"pct":56.1}],"crec_total":{"val":305720970,"pct":75.4}};
+
+    function renderBog2326() {
+      const d = BOG_2326_DATA;
+      const y23 = d.years[0], y24 = d.years[1], y25 = d.years[2], y26 = d.years[3];
+      document.getElementById("kpis-bog2326").innerHTML = `
+        <div class="kpi"><div class="kpi-lbl">Recaudo Bogotá 2023 (Base)</div><div class="kpi-val">${fmtCurr(y23.total)}</div><div class="kpi-sub">Ppto: ${fmtCurr(y23.ppto)} (${fmtPct(y23.pct)})</div></div>
+        <div class="kpi blue"><div class="kpi-lbl">Evolución 2024 → 2025</div><div class="kpi-val txt-blue">${fmtCurr(y24.total)} → ${fmtCurr(y25.total)}</div><div class="kpi-sub">2025 creció +${fmtPct((y25.total-y24.total)/y24.total*100)} vs 2024</div></div>
+        <div class="kpi green"><div class="kpi-lbl">Recaudo Bogotá 2026 (Ene–Dic*)</div><div class="kpi-val txt-green">${fmtCurr(y26.total)}</div><div class="kpi-sub">Ppto: ${fmtCurr(y26.ppto)} (${fmtPct(y26.pct)} cumpl.)</div></div>
+        <div class="kpi amber"><div class="kpi-lbl">Crecimiento Acumulado (2023 → 2026)</div><div class="kpi-val txt-amber">+${fmtCurr(d.crec_total.val)}</div><div class="kpi-sub">+${fmtPct(d.crec_total.pct)} de expansión en 4 años</div></div>
+      `;
+
+      // Gráfica 1: Líneas comparativas 2023 vs 2024 vs 2025 vs 2026 (Enero a Diciembre)
+      const elL = document.getElementById("chart-2326-lines");
+      const W = 580, H = 275, pL = 52, pR = 20, pT = 36, pB = 42;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const maxV = Math.max(...d.years.flatMap(y => y.months)) / 1e6 * 1.12;
+      const minV = 20;
+      const span = maxV - minV;
+      const xp = (i) => pL + (i / 11) * pw;
+      const yp = (v) => pT + (1 - (v / 1e6 - minV) / span) * ph;
+      const cols = { "2023": "#94a3b8", "2024": "#f59e0b", "2025": "#2563eb", "2026": "#059669" };
+      const grid = [25, 40, 55, 70].map(v => `
+        <line x1="${pL}" y1="${yp(v*1e6)}" x2="${W-pR}" y2="${yp(v*1e6)}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+        <text x="${pL-6}" y="${yp(v*1e6)+3}" text-anchor="end" font-size="9" fill="#64748b" font-family="monospace">$${v}M</text>
+      `).join("");
+      const xLbls = d.months_lbl.map((m, i) => `<text x="${xp(i)}" y="${H-pB+16}" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">${m.slice(0,3)}</text>`).join("");
+      const lines = d.years.map(y => {
+        const c = cols[y.year] || "#0f172a";
+        const pts = y.months.map((v, i) => `${xp(i)},${yp(v)}`).join(" ");
+        const dots = y.months.map((v, i) => {
+          const tip = `<b>Bogotá ${y.year} — ${d.months_lbl[i]}</b><br/>Recaudo: ${fmtCurr(v)}`;
+          return `<circle cx="${xp(i)}" cy="${yp(v)}" r="${y.year==='2026'?4.2:3.2}" fill="${c}" stroke="#fff" stroke-width="1" style="cursor:pointer" onmouseenter="showTip(evt,'${tip}')" onmouseleave="hideTip()" />`;
+        }).join("");
+        return `<polyline fill="none" stroke="${c}" stroke-width="${y.year==='2026'?3:2}" points="${pts}" />${dots}`;
+      }).join("");
+      const leg = d.years.map(y => `<span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;"><span style="width:10px;height:10px;border-radius:50%;background:${cols[y.year]};display:inline-block;"></span>${y.year} ($${(y.total/1e6).toFixed(0)}M)</span>`).join(" &nbsp; ");
+      elL.innerHTML = `<div style="font-size:12px;font-weight:800;">Curva Mensual de Recaudo Bogotá: 2023 vs 2024 vs 2025 vs 2026</div><div style="margin:3px 0 4px;">${leg}</div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;">${grid}${xLbls}<line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#475569" stroke-width="1.2" />${lines}</svg>`;
+
+      // Gráfica 2: Barras verticales Totales Anuales 2023 -> 2026
+      const elB = document.getElementById("chart-2326-bars");
+      const maxT = Math.max(...d.years.map(y => y.total)) / 1e6 * 1.18;
+      const ypB = (v) => pT + (1 - (v / 1e6) / maxT) * ph;
+      const sw = pw / 4, bw = 64;
+      const bars = d.years.map((y, i) => {
+        const cx = pL + i * sw + sw / 2, x = cx - bw / 2, topY = ypB(y.total), bh = H - pB - topY;
+        const c = cols[y.year];
+        const vM = (y.total / 1e6).toFixed(1).replace(".", ",");
+        const tip = `<b>Bogotá ${y.year}</b><br/>Recaudo Total: ${fmtCurr(y.total)}<br/>Presupuesto: ${fmtCurr(y.ppto)} (${fmtPct(y.pct)})`;
+        return `<g style="cursor:pointer" onmouseenter="showTip(evt,'${tip}')" onmouseleave="hideTip()">
+          <rect x="${x}" y="${topY}" width="${bw}" height="${bh}" rx="5" fill="${c}" />
+          <text x="${cx}" y="${topY - 7}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">$${vM}M</text>
+          <text x="${cx}" y="${H - pB + 18}" text-anchor="middle" font-size="11" font-weight="800" fill="#1e293b">${y.year}</text>
+        </g>`;
+      }).join("");
+      elB.innerHTML = `<div style="font-size:12px;font-weight:800;">Recaudo Total Anual Bogotá (2023 → 2026)</div><div style="font-size:10.5px;color:#047857;font-weight:700;margin:3px 0 4px;">Expansión 2023 → 2026: +$${(d.crec_total.val/1e6).toFixed(1).replace('.',',')}M (+${fmtPct(d.crec_total.pct)})</div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;"><line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#475569" stroke-width="1.2" />${bars}</svg>`;
+
+      // Tabla 2023-2026 + Crecimiento $$ y %
+      const rowsHtml = d.years.map(y => `
+        <tr class="${y.year==='2026'?'bog-row':''}">
+          <td class="grp-sep" style="font-weight:800;">${y.year}</td>
+          <td class="text-right grp-sep">${fmtCurr(y.ppto)}</td>
+          ${y.months.map((v, idx) => `<td class="text-right ${idx===11?'grp-sep':''}">${fmtCurr(v)}</td>`).join("")}
+          <td class="text-right txt-blue" style="font-weight:800;">${fmtCurr(y.total)}</td>
+          <td class="text-center">${badgeEf(y.pct)}</td>
+        </tr>
+      `).join("");
+
+      const crecRow = `
+        <tr class="total-row">
+          <td class="grp-sep">C/MIENTO $ (23→26)</td>
+          <td class="text-right grp-sep">+${fmtCurr(d.crec_ppto.val)}</td>
+          ${d.crec_months.map((m, idx) => `<td class="text-right txt-green ${idx===11?'grp-sep':''}">+${fmtCurr(m.val)}</td>`).join("")}
+          <td class="text-right txt-green">+${fmtCurr(d.crec_total.val)}</td>
+          <td class="text-center txt-green">+${fmtPct(d.crec_total.pct)}</td>
+        </tr>
+        <tr style="background:#ecfdf5;font-weight:800;">
+          <td class="grp-sep">C/MIENTO % (23→26)</td>
+          <td class="text-center grp-sep">+${fmtPct(d.crec_ppto.pct)}</td>
+          ${d.crec_months.map((m, idx) => `<td class="text-center txt-green ${idx===11?'grp-sep':''}">+${fmtPct(m.pct)}</td>`).join("")}
+          <td class="text-center txt-green" colspan="2">+${fmtPct(d.crec_total.pct)} Total</td>
+        </tr>
+      `;
+      document.getElementById("tbody-bog2326").innerHTML = rowsHtml + crecRow;
+    }
+
     function renderAll() {
       if (curTab === "bogota") renderBogota();
       else if (curTab === "nacional") renderNacional();
       else if (curTab === "regionales") renderRegionales();
       else if (curTab === "historico") renderHistorico();
       else if (curTab === "gestion") renderGestion();
+      else if (curTab === "bog2326") renderBog2326();
       else renderComparativo();
     }
 
